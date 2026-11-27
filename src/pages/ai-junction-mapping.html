@@ -226,8 +226,8 @@ og_type: article
         </figure>
         <div class="step-text">
           <h3>The first build was wrong</h3>
-          <p>Build 1 passed the validators, and the standard surface check reported nothing, because on this winter photo dry grass looks like pavement to it. Claude saw turns crossing the circled island; a check written for this run measured 10–13 m on grass. Orange lines are the edges of the turning lanes, yellow the lane edges on the arms, green detected paint and red paint the model does not explain.</p>
-          <p>Five rebuilds followed. The arms were moved back towards the median noses, so the turns stay on the asphalt, and the west and south carriageways became separate roads, so no turn folds back or crosses a median nose.</p>
+          <p>Build 1 passed the validators, and the road-surface check reported nothing, because its pavement mask counts dry winter grass as pavement. Claude saw turns crossing the circled island; an extra grass check written for this run measured 10–13 m on grass. Orange lines are the edges of the turning lanes, yellow the lane edges on the arms, green detected paint and red paint the model does not explain.</p>
+          <p>Five numbered rebuilds followed, plus a dozen quick trial builds to test where the arms should start. The arms were moved back towards the median noses, so the turns stay on the asphalt, and the west and south carriageways became separate roads, so no turn folds back or crosses a median nose.</p>
           <ul class="chips" aria-label="Done by"><li class="chip chip--vlm">Claude's vision</li><li class="chip chip--editor">ODRMaker</li></ul>
         </div>
       </li>
@@ -248,7 +248,7 @@ og_type: article
         <div class="step-text">
           <h3>Open it where you will review it</h3>
           <p>The file opens in ODRMaker, and the agent photographs and inspects each corner. The model has 21 roads, 20 driving lanes and 15 turning movements; all lanes are reachable and the validators are clean. The pale gaps between turn surfaces in the middle are not part of any lane.</p>
-          <p><strong>Accepted with caveats</strong>, mainly that the no-grass result rests on the check written for this run and on the editor views.</p>
+          <p><strong>Accepted with caveats</strong>, mainly that the no-grass result rests on the extra grass check and on the editor views.</p>
           <ul class="chips" aria-label="Done by"><li class="chip chip--editor">ODRMaker</li><li class="chip">You</li></ul>
         </div>
       </li>
@@ -282,7 +282,7 @@ og_type: article
       </li>
       <li class="card">
         <h3>Lane reachability</h3>
-        <p>An outgoing lane that no turn arrives in passes the standard, so it gets its own check.</p>
+        <p>An outgoing lane that no turn arrives in is still valid OpenDRIVE, so it gets its own check.</p>
       </li>
       <li class="card">
         <h3>Editor views</h3>
@@ -342,13 +342,13 @@ og_type: article
         <img src="{{ asset "/assets/img/aj-run-selzach.jpg" }}" srcset="{{ asset "/assets/img/aj-run-selzach-400.jpg" }} 400w, {{ asset "/assets/img/aj-run-selzach.jpg" }} 800w" sizes="(min-width: 960px) 24rem, (min-width: 600px) calc(40vw - 1.5rem), calc(100vw - 2rem)" width="800" height="641" alt="Editor view of a four-arm junction in Selzach, Switzerland, with the model's lanes and twelve turning lanes over the photo." loading="lazy" decoding="async">
         <h3>Selzach (CH), Bielstrasse</h3>
         <p class="run-status run-status--open">Open question</p>
-        <p>12 turning movements on Swiss imagery. Worst boundary 9 cm on the painted main road, 23 cm on the pavement edges of the unpainted side roads. The standard surface check flags one shoulder; the agent traced that to the check, which takes the lane width at the flared mouth, and left the geometry as it was. By the agent's own measurement the model meets the limits, but it is not formally accepted.</p>
+        <p>12 turning movements on Swiss imagery. Worst boundary 9 cm on the painted main road, 23 cm on the pavement edges of the unpainted side roads. The road-surface check flags one shoulder; the agent traced that to the check, which takes the lane width at the flared mouth, and left the geometry as it was. By the agent's own measurement the model meets the limits, but it is not formally accepted.</p>
       </li>
       <li class="card run-card">
         <img src="{{ asset "/assets/img/aj-run-zwolle-belvedere.jpg" }}" srcset="{{ asset "/assets/img/aj-run-zwolle-belvedere-400.jpg" }} 400w, {{ asset "/assets/img/aj-run-zwolle-belvedere.jpg" }} 800w" sizes="(min-width: 960px) 24rem, (min-width: 600px) calc(40vw - 1.5rem), calc(100vw - 2rem)" width="800" height="641" alt="Editor view of a T-junction in Zwolle with a dual-carriageway main road and a one-way pair from the north." loading="lazy" decoding="async">
         <h3>Zwolle (NL), Hasselterweg&nbsp;× Belvédèrelaan</h3>
         <p class="run-status run-status--no">Not accepted</p>
-        <p>A T-junction, 2 builds, worst painted boundary 14 cm. The surface check counted a stretch of lane as off the pavement, where a tree row shades the asphalt. Claude saw lane dashes and a car there, but the run follows the measurement, so it is not accepted. A photo from another date would settle it.</p>
+        <p>A T-junction, 2 builds, worst painted boundary 14 cm. The road-surface check counted a stretch of lane as off the pavement, where a tree row shades the asphalt. Claude saw lane dashes and a car there, but the run follows the measurement, so it is not accepted. A photo from another date would settle it.</p>
       </li>
     </ul>
     <p class="note">For these test runs we let the agent pick the junctions itself, from traffic-signal locations and overview photos, to try it on junctions we had not chosen. In normal use you name the junction. Imagery: Amersfoort and Zwolle © Beeldmateriaal Nederland, PDOK; Selzach © swisstopo.</p>
@@ -388,7 +388,7 @@ og_type: article
       <div class="section-head">
         <p class="eyebrow">Pilot on request</p>
         <h2 id="try-title">See it on your junctions.</h2>
-        <p>Tell us which junctions you need and what the models are for, and we will get in touch, show you the tools and set up a pilot. We usually reply within two business days.</p>
+        <p>Tell us which junctions you want to try it on and what the models are for, and we will get in touch, show you the tools and set up a pilot. We usually reply within two business days.</p>
       </div>
     </div>
     <div class="form-card">
@@ -421,7 +421,7 @@ og_type: article
           </div>
           <div class="field field--full">
             <label for="aj-message">What would you like to test or discuss?</label>
-            <textarea id="aj-message" name="message" rows="6" minlength="20" maxlength="3000" placeholder="Which junctions, how many, target simulator and OpenDRIVE version." required></textarea>
+            <textarea id="aj-message" name="message" rows="6" minlength="20" maxlength="3000" placeholder="Which junctions you would like to try, target simulator and OpenDRIVE version." required></textarea>
           </div>
           <div class="hp" aria-hidden="true">
             <label for="aj-gotcha">Leave this field empty</label>
