@@ -227,7 +227,7 @@ og_type: article
         <div class="step-text">
           <h3>The first build was wrong</h3>
           <p>Build 1 passed the validators, and the road-surface check reported nothing, because its pavement mask counts dry winter grass as pavement. Claude saw turns crossing the circled island; an extra grass check written for this run measured 10–13 m on grass. Orange lines are the edges of the turning lanes, yellow the lane edges on the arms, green detected paint and red paint the model does not explain.</p>
-          <p>Five numbered rebuilds followed, plus a dozen quick trial builds to test where the arms should start. The arms were moved back towards the median noses, so the turns stay on the asphalt, and the west and south carriageways became separate roads, so no turn folds back or crosses a median nose.</p>
+          <p>Five numbered rebuilds followed, plus a series of quick trial builds to test where the arms should start and how to split the carriageways. The arms were moved back towards the median noses, so the turns stay on the asphalt, and the west and south carriageways became separate roads, so no turn folds back or crosses a median nose.</p>
           <ul class="chips" aria-label="Done by"><li class="chip chip--vlm">Claude's vision</li><li class="chip chip--editor">ODRMaker</li></ul>
         </div>
       </li>
@@ -270,7 +270,7 @@ og_type: article
     <ul class="grid grid--3 card-list check-cards">
       <li class="card">
         <h3>Model against paint</h3>
-        <p>Each boundary the detector confirms by its paint must lie within 25 cm of it, with no systematic offset over 30 cm. Boundaries the photo cannot confirm are counted and named.</p>
+        <p>Each boundary the detector confirms by its paint must lie within 25 cm of it, and no boundary of any kind may show a systematic offset over 30 cm. Boundaries the photo cannot confirm are counted and named.</p>
       </li>
       <li class="card">
         <h3>Paint against model</h3>
