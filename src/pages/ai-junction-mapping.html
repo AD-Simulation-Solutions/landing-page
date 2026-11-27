@@ -161,7 +161,7 @@ og_type: article
     <div class="grid grid--2 split-facts">
       <div class="card stat-card stat-card--eye">
         <p class="stat"><span class="stat-value">0.6–4.9 m</span> error</p>
-        <p>Positions guessed by eye from an image, in our tests.</p>
+        <p>Positions Claude estimated from the image alone, in our tests.</p>
       </div>
       <div class="card stat-card stat-card--tool">
         <p class="stat"><span class="stat-value">10–20 cm</span> error</p>
@@ -278,7 +278,7 @@ og_type: article
       </li>
       <li class="card">
         <h3>Road surface</h3>
-        <p>No driving lane or turn may run 6 m or more off the pavement. This check exists because of the mistake below.</p>
+        <p>No lane other than a median, and no turn, may run 6 m or more off the pavement. This check exists because of the mistake below.</p>
       </li>
       <li class="card">
         <h3>Lane reachability</h3>
@@ -312,7 +312,7 @@ og_type: article
       <div class="prose defect-story">
         <h3>How it slipped through</h3>
         <p>The real right turn uses a separate, curved slip road, which the pipeline cannot model. The turn was left in the list anyway, so the builder joined the two lanes with a curve through the island.</p>
-        <p>The check of that time counted boundaries: “1 of 16 connector boundaries leaving the pavement”. Measured as road surface, the same turn ran <strong>12 m in one piece over grass</strong>, 47% of its surface.</p>
+        <p>The check of that time counted boundaries: “1 of 16 connector boundaries leaving the pavement”. Measured as road surface, the same turn ran <strong>12 m in one piece over grass</strong>.</p>
         <h3>What changed</h3>
         <ul>
           <li>The road-surface check: 6 m or more off the pavement fails the run.</li>
@@ -348,7 +348,7 @@ og_type: article
         <img src="{{ asset "/assets/img/aj-run-zwolle-belvedere.jpg" }}" srcset="{{ asset "/assets/img/aj-run-zwolle-belvedere-400.jpg" }} 400w, {{ asset "/assets/img/aj-run-zwolle-belvedere.jpg" }} 800w" sizes="(min-width: 960px) 24rem, (min-width: 600px) calc(40vw - 1.5rem), calc(100vw - 2rem)" width="800" height="641" alt="Editor view of a T-junction in Zwolle with a dual-carriageway main road and a one-way pair from the north." loading="lazy" decoding="async">
         <h3>Zwolle (NL), Hasselterweg&nbsp;× Belvédèrelaan</h3>
         <p class="run-status run-status--no">Not accepted</p>
-        <p>A T-junction, 2 builds, worst painted boundary 14 cm. The road-surface check counted a stretch of lane as off the pavement, where a tree row shades the asphalt. Claude saw lane dashes and a car there, but the run follows the measurement, so it is not accepted. A photo from another date would settle it.</p>
+        <p>A T-junction, 2 builds, worst painted boundary 14 cm. The road-surface check counted several lanes and turns as off the pavement, where a tree row shades the asphalt. Claude saw lane dashes and a car there, but the run follows the measurement, so it is not accepted. A photo from another date would settle it.</p>
       </li>
     </ul>
     <p class="note">For these test runs we let the agent pick the junctions itself, from traffic-signal locations and overview photos, to try it on junctions we had not chosen. In normal use you name the junction. Imagery: Amersfoort and Zwolle © Beeldmateriaal Nederland, PDOK; Selzach © swisstopo.</p>
