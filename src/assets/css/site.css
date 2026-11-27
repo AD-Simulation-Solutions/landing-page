@@ -1193,13 +1193,13 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .flow-node--person { justify-self: center; width: min(100%, 30rem); text-align: center; background: var(--soft); }
 .flow-node--agent { justify-self: center; width: min(100%, 48rem); border-color: var(--brand); background: var(--tint); text-align: center; }
 .flow-node--check { border: 2px dashed var(--brand); text-align: center; }
-.flow-loop {
+.flow-node .flow-loop {
   display: inline-block;
-  margin-top: .75rem !important;
+  margin-top: .75rem;
   padding: .3rem .8rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: #fff4ec;
-  color: #7c2d12 !important;
+  color: #7c2d12;
   font-weight: 600;
 }
 /* vertical arrows between stacked nodes */
@@ -1224,6 +1224,9 @@ html.nav-open, html.nav-open body { overflow: hidden; }
   border-bottom-width: 0;
 }
 .flow-roles { position: relative; display: grid; gap: 1rem; list-style: none; }
+@media (max-width: 899.98px) {
+  .flow-roles { padding: .75rem; border: 2px solid var(--tint-line); border-radius: var(--radius); background: var(--tint); }
+}
 .flow-role h3 { margin: .5rem 0; font-size: 1.0625rem; }
 .flow-role ul { display: grid; gap: .375rem; padding-left: 1.1rem; }
 .flow-role li::marker { color: var(--line-strong); }
@@ -1231,10 +1234,11 @@ html.nav-open, html.nav-open body { overflow: hidden; }
   display: inline-block;
   margin-bottom: .375rem;
   padding: .125rem .5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--line);
   color: var(--ink);
   font-size: .75rem;
+  line-height: 1.35;
   font-weight: 700;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -1252,7 +1256,7 @@ html.nav-open, html.nav-open body { overflow: hidden; }
   /* the agent fans out to all three roles, and all three feed the checks */
   .agent-flow > .flow-roles::before { top: -2rem; height: 1rem; }
   .agent-flow > .flow-roles::after {
-    top: -1rem; left: 16.66%; right: 16.66%;
+    top: -1rem; left: calc(100% / 6 - .5rem - 1px); right: calc(100% / 6 - .5rem - 1px);
     width: auto; height: 2px; margin: 0;
     border: 0; background: var(--brand);
   }
@@ -1268,7 +1272,7 @@ html.nav-open, html.nav-open body { overflow: hidden; }
   }
   .flow-roles > li::before { top: -1rem; }
   .flow-roles > li::after { bottom: calc(-1rem - 1px); }
-  .agent-flow > .flow-node--check::before { top: -1rem; left: 16.66%; right: 16.66%; width: auto; height: 2px; margin: 0; }
+  .agent-flow > .flow-node--check::before { top: calc(-1rem - 2px); left: calc(100% / 6 - .5rem - 3px); right: calc(100% / 6 - .5rem - 3px); width: auto; height: 2px; margin: 0; }
 }
 /* two contrasting numbers */
 .split-facts { margin-top: .5rem; }
@@ -1291,7 +1295,7 @@ html.nav-open, html.nav-open body { overflow: hidden; }
   content: counter(step, decimal-leading-zero);
   display: block;
   margin-bottom: .375rem;
-  color: var(--orange);
+  color: var(--brand);
   font-size: 1.75rem;
   font-weight: 800;
   line-height: 1;
@@ -1303,9 +1307,9 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .chip--editor { border-color: #bbf7d0; background: #dcfce7; color: #14532d; }
 @media (min-width: 900px) {
   .step-item { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
-  .step-item .shot { justify-self: center; width: 100%; max-width: 34rem; }
+  .step-item .shot { justify-self: start; width: 100%; max-width: 34rem; }
   .step-item .shot--small { max-width: 24rem; }
-  .step-item:nth-child(even) .shot { order: 2; }
+  .step-item:nth-child(even) .shot { order: 2; justify-self: end; }
 }
 .section--soft .callout { background: #fff; }
 /* other runs */
@@ -1329,8 +1333,15 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .run-status--no { background: #fef2f2; color: #991b1b; }
 .run-status--open { background: #fffbeb; color: #92400e; }
 @media (min-width: 600px) and (max-width: 959.98px) {
-  .grid--3 > .run-card { display: flex; }
-  .grid--3 > .run-card > * { grid-column: auto; }
+  .grid--3.check-cards > .card { display: flex; }
+  .grid--3.check-cards > .card > * { grid-column: auto; }
+  .grid--3.check-cards > .card > h3 { margin-top: 0; }
+  .grid--3 > .run-card { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto auto 1fr; }
+  .grid--3.runs > .card.run-card > img { grid-column: 1; grid-row: 1 / span 3; height: 100%; object-fit: cover; border-bottom: 0; border-right: 1px solid var(--line); }
+  .grid--3.runs > .card.run-card > :not(img) { grid-column: 2; }
+  .grid--3 > .run-card > .run-status { grid-row: 1; justify-self: start; }
+  .grid--3 > .run-card > h3 { grid-row: 2; }
+  .grid--3 > .run-card > p:last-child { grid-row: 3; }
 }
 /* contact block */
 .try-grid { display: grid; gap: 2rem; align-items: start; }
