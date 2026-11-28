@@ -1,6 +1,6 @@
 ---
 title: AI-Assisted Junction Mapping in ODRMaker | ADSS
-description: ODRMaker's junction-mapping tools let your Claude agent map real junctions to OpenDRIVE from aerial photos: measuring tools give the positions, Claude reads what the paint means, and you review the model in the editor.
+description: Connect the ODRMaker MCP server to Claude and map real junctions to OpenDRIVE from aerial photos: ODRMaker measures and builds, Claude reads what the paint means, and you review the model in the editor.
 url: /odrmaker/ai-junction-mapping/
 nav: odrmaker
 og_type: article
@@ -9,7 +9,7 @@ og_type: article
   <div class="container">
     <p class="eyebrow">ODRMaker preview</p>
     <h1 id="page-title">An AI assistant for mapping real junctions to OpenDRIVE.</h1>
-    <p class="lead">Connect ODRMaker's junction-mapping tools to your Claude agent and give it the location of a junction. The agent fetches an aerial photo, measures the lane lines, builds the model in ODRMaker and checks it against the photo. Then you open the result in the editor, with that photo underneath, and correct what needs correcting.</p>
+    <p class="lead">Connect the ODRMaker MCP server to Claude and give it the location of a junction. Claude fetches an aerial photo through ODRMaker, measures the lane lines with ODRMaker's tools, builds the model in the editor and checks it against the photo. Then you open the result, with that photo underneath, and correct what needs correcting.</p>
     <p class="status-note"><strong>Status, November 2026:</strong> in development and tested on real junctions. Available as a pilot on request.</p>
     <div class="actions">
       <a class="btn btn--primary" href="#try-title">Request a pilot</a>
@@ -40,8 +40,8 @@ og_type: article
         <span class="pipeline-marker">{% icon "exchange" %}</span>
         <div class="pipeline-body">
           <span class="pipeline-num" aria-hidden="true">01</span>
-          <h3>Connect the tools</h3>
-          <p>Your Claude agent gets ODRMaker's junction-mapping skill and tools.</p>
+          <h3>Connect ODRMaker</h3>
+          <p>Add the ODRMaker MCP server to Claude; the measuring tools, the editor and the checks come with it.</p>
         </div>
       </li>
       <li class="pipeline-step">
@@ -103,21 +103,21 @@ og_type: article
     <div class="section-head">
       <p class="eyebrow">Under the hood</p>
       <h2 id="how-title">How the agent divides the work.</h2>
-      <p>In our runs the agent is Claude Code, Anthropic's coding agent, with ODRMaker's junction-mapping skill. It decides what to measure, calls the measuring tools, reads their output and drives the editor.</p>
+      <p>Two sides work together. Claude is the agent and the eyes: it plans the run and decides what things on the photo are. The ODRMaker MCP server brings everything else: the measuring tools, the editor and the checks. In our runs the agent was Claude Code, Anthropic's coding agent.</p>
     </div>
 
-    <div class="agent-flow" role="group" aria-label="Diagram: how the agent works">
+    <div class="agent-flow" role="group" aria-label="Diagram: how Claude and the ODRMaker MCP server divide the work">
       <div class="flow-node flow-node--person">
         <span class="flow-tag">You</span>
         <p>“Map the junction at 52.1429, 5.4199.”</p>
       </div>
       <div class="flow-node flow-node--agent">
-        <span class="flow-tag flow-tag--agent">Your Claude agent + ODRMaker skill</span>
-        <p>Plans the run, picks a tool for each question, writes one specification and reads the checks.</p>
+        <span class="flow-tag flow-tag--agent">Claude · your agent</span>
+        <p>Plans the run, decides what to measure next, calls ODRMaker's tools and reads their answers.</p>
       </div>
-      <ul class="flow-roles">
+      <ul class="flow-roles flow-roles--two">
         <li class="flow-role flow-role--vlm">
-          <span class="flow-tag flow-tag--vlm">Claude's vision</span>
+          <span class="flow-tag flow-tag--vlm">Claude · vision</span>
           <h3>Decides what things are</h3>
           <ul>
             <li>How many arms, and roughly where each one ends</li>
@@ -126,31 +126,34 @@ og_type: article
             <li>Kerb or painted line; arrow or lane line</li>
           </ul>
         </li>
-        <li class="flow-role flow-role--cv">
-          <span class="flow-tag flow-tag--cv">Measuring tools</span>
-          <h3>Measures where they are</h3>
-          <ul>
-            <li>Paint and pavement masks</li>
-            <li>Heading of each arm, from the paint itself</li>
-            <li>Lane-line positions along each straightened arm</li>
-            <li>Widths in metres, fit errors in centimetres</li>
-          </ul>
-        </li>
-        <li class="flow-role flow-role--editor">
-          <span class="flow-tag flow-tag--editor">ODRMaker</span>
-          <h3>Builds the road</h3>
-          <ul>
-            <li>Reads the specification</li>
-            <li>Creates roads, lanes and turning lanes</li>
-            <li>Runs its validators</li>
-            <li>Saves the .xodr with its imagery source</li>
-          </ul>
+        <li class="flow-role flow-role--odr">
+          <span class="flow-tag flow-tag--editor">ODRMaker MCP server</span>
+          <h3>Measures, builds and checks</h3>
+          <div class="odr-cols">
+            <div>
+              <p class="odr-sub">Measuring tools</p>
+              <ul>
+                <li>Licensed aerial photo, georeferenced</li>
+                <li>Paint and pavement masks</li>
+                <li>Arm headings and lane-line positions</li>
+                <li>Widths in metres, fit errors in centimetres</li>
+              </ul>
+            </div>
+            <div>
+              <p class="odr-sub">Editor</p>
+              <ul>
+                <li>Creates roads, lanes and turning lanes</li>
+                <li>Runs its validators</li>
+                <li>Saves the .xodr with its imagery source</li>
+              </ul>
+            </div>
+          </div>
         </li>
       </ul>
       <div class="flow-node flow-node--check">
-        <span class="flow-tag flow-tag--check">Checks</span>
+        <span class="flow-tag flow-tag--check">ODRMaker · checks</span>
         <p>Model against paint, paint against model, road surface, lane reachability, editor views.</p>
-        <p class="flow-loop"><span aria-hidden="true">↺</span> A check fails: fix the specification and build again, or report what still fails.</p>
+        <p class="flow-loop"><span aria-hidden="true">↺</span> A check fails: Claude fixes the specification and builds again, or reports what still fails.</p>
       </div>
       <div class="flow-node flow-node--person">
         <span class="flow-tag">You</span>
@@ -165,10 +168,10 @@ og_type: article
       </div>
       <div class="card stat-card stat-card--tool">
         <p class="stat"><span class="stat-value">10–20 cm</span> error</p>
-        <p>The same positions measured with the tools.</p>
+        <p>The same positions measured with ODRMaker's tools.</p>
       </div>
     </div>
-    <p class="note">The measuring tools are classical image processing, not trained models. Claude is the only AI in the loop, both as the agent and when it reads image crops. Each lane position, width and heading in the specification carries its source: the tool, the place along the road and the measured value.</p>
+    <p class="note">ODRMaker's measuring tools are classical image processing, not trained models. Claude is the only AI in the loop, both as the agent and when it reads image crops. Each lane position, width and heading in the specification carries its source: the tool, the place along the road and the measured value.</p>
   </div>
 </section>
 
@@ -260,7 +263,37 @@ og_type: article
   </div>
 </section>
 
-<section class="section" aria-labelledby="checks-title">
+<section class="section" aria-labelledby="editor-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Also in the editor</p>
+      <h2 id="editor-title">The same tools, one click away.</h2>
+      <p>The measuring tools are part of ODRMaker, so they also work inside the editor. Two features built on them are in development alongside the junction mapping.</p>
+    </div>
+    <div class="grid grid--2 feature-shots">
+      <article class="card feature-shot">
+        <figure class="shot">
+          <img src="{{ asset "/assets/img/aj-smartvertex.jpg" }}" srcset="{{ asset "/assets/img/aj-smartvertex-700.jpg" }} 700w, {{ asset "/assets/img/aj-smartvertex.jpg" }} 1400w" sizes="(min-width: 1024px) 36rem, calc(100vw - 2rem)" width="1400" height="467" alt="ODRMaker editor: a road extended by 87 m along the photo, with a card listing three places to check." loading="lazy" decoding="async">
+          <figcaption>Smart Vertex on a summer photo of Munich. Imagery © Bayerische Vermessungsverwaltung, CC BY 4.0</figcaption>
+        </figure>
+        <h3>Smart Vertex: extend a road along the photo</h3>
+        <p>Right-click the end of a road, choose <em>Add Smart Vertex</em> and click up to 150 m ahead. ODRMaker follows the paint on the photo and extends the road with its lanes and markings in one undo step, then lists the places worth a look. No AI model is involved.</p>
+        <p>On a test set of 48 cases it found a clear paint line 90.5% of the time, with a median of 0.10 m from the hand-drawn map. It keeps the road's existing lane layout, so a change in the markings ahead is one of the places it asks you to check.</p>
+      </article>
+      <article class="card feature-shot">
+        <figure class="shot">
+          <img src="{{ asset "/assets/img/aj-ai-mapping.jpg" }}" srcset="{{ asset "/assets/img/aj-ai-mapping-700.jpg" }} 700w, {{ asset "/assets/img/aj-ai-mapping.jpg" }} 1200w" sizes="(min-width: 1024px) 36rem, calc(100vw - 2rem)" width="1200" height="1031" alt="ODRMaker editor with the AI mapping panel waiting for Claude Code and showing the command to run, over a map with a 500 m circle around the start point." loading="lazy" decoding="async">
+          <figcaption>The AI mapping panel, waiting for Claude Code; no model was run for this picture. Imagery © Bayerische Vermessungsverwaltung, CC BY 4.0</figcaption>
+        </figure>
+        <h3>Map roads with AI: a whole area from one click</h3>
+        <p>Open the <em>AI</em> menu, choose <em>Map roads with AI</em> and click a start point. The panel shows the command to run in your Claude Code; Claude then maps the roads within 500 m through the ODRMaker MCP server, and you apply the result in one undo step.</p>
+        <p>Today it draws the reference lines of the roads between junctions; lanes and junction interiors are the next stages. On five test maps it covered 80% of the road length with a median error of 0.10 m, and it does not yet recognise one-way streets reliably.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft" aria-labelledby="checks-title">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">Before you see it</p>
@@ -297,7 +330,7 @@ og_type: article
   </div>
 </section>
 
-<section class="section section--soft" aria-labelledby="defect-title">
+<section class="section" aria-labelledby="defect-title">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">The mistake behind the surface check</p>
@@ -324,7 +357,7 @@ og_type: article
   </div>
 </section>
 
-<section class="section" aria-labelledby="runs-title">
+<section class="section section--soft" aria-labelledby="runs-title">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">The same checks also say no</p>
@@ -355,7 +388,7 @@ og_type: article
   </div>
 </section>
 
-<section class="section section--soft" aria-labelledby="limits-title">
+<section class="section" aria-labelledby="limits-title">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">Limits</p>
@@ -375,14 +408,14 @@ og_type: article
         <p>Elevation, speed and road class, signal controllers and lane access.</p>
       </li>
       <li class="card">
-        <h3>It runs in your Claude agent</h3>
-        <p>The tools work inside your own Claude agent; ODRMaker does not include one.</p>
+        <h3>It needs your Claude</h3>
+        <p>The ODRMaker MCP server brings the tools; the agent is your own Claude, which ODRMaker does not include.</p>
       </li>
     </ul>
   </div>
 </section>
 
-<section class="section" aria-labelledby="try-title">
+<section class="section section--soft" aria-labelledby="try-title">
   <div class="container try-grid">
     <div class="try-text">
       <div class="section-head">

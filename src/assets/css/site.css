@@ -1351,6 +1351,26 @@ html.nav-open, html.nav-open body { overflow: hidden; }
   .try-text { position: sticky; top: calc(var(--header-h) + 2rem); }
 }
 
+/* two-sided diagram: Claude | ODRMaker MCP server */
+.flow-role--odr { border-top: 3px solid #16a34a; }
+.odr-cols { display: grid; gap: 1rem; }
+.odr-sub { margin: 0 0 .375rem; color: #14532d; font-size: .8125rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+@media (min-width: 600px) {
+  .odr-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+}
+@media (min-width: 900px) {
+  .flow-roles.flow-roles--two { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .agent-flow > .flow-roles--two::after { left: calc((100% - 1.5rem) / 6 - 1px); right: calc((100% - 1.5rem) / 3 - 1px); }
+  .agent-flow > .flow-roles--two + .flow-node--check::before { left: calc((100% - 1.5rem) / 6 - 3px); right: calc((100% - 1.5rem) / 3 - 3px); }
+}
+/* editor features */
+.feature-shots { align-items: start; }
+.feature-shot .shot { margin-bottom: 1.25rem; }
+.feature-shot .shot img { box-shadow: var(--shadow-sm); }
+.feature-shot h3 { margin: 0 0 .5rem; font-size: 1.125rem; }
+.feature-shot p { margin: 0 0 .75rem; }
+.feature-shot p:last-child { margin-bottom: 0; }
+
 /* ---------- Print ---------- */
 @media print {
   .skip-link, .nav-toggle, .nav-panel, .cta-band, .footer-nav, .footer-social, .toc, .hero-visual, .visual { display: none !important; }
