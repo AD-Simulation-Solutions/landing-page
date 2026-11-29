@@ -13,7 +13,7 @@ og_type: article
     <p class="status-note"><strong>Status, November 2026:</strong> in development and tested on real junctions. In our test runs Claude Code called ODRMaker's tools directly; packaging them as the ODRMaker MCP server is under way. Available as a pilot on request.</p>
     <div class="actions">
       <a class="btn btn--primary" href="#try-title">Request a pilot</a>
-      <a class="link-arrow" href="#how-title">How it works {% icon "arrow" %}</a>
+      <a class="link-arrow" href="#journey-title">How it works {% icon "arrow" %}</a>
     </div>
   </div>
 </section>
@@ -22,7 +22,7 @@ og_type: article
   <figure class="shot">
     <picture>
       <source media="(max-width: 600px)" srcset="{{ asset "/assets/img/aj-tilburg-editor-core-700.jpg" }} 800w, {{ asset "/assets/img/aj-tilburg-editor-core.jpg" }} 1200w" sizes="90vw" width="800" height="640">
-      <img src="{{ asset "/assets/img/aj-tilburg-editor.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-editor-700.jpg" }} 800w, {{ asset "/assets/img/aj-tilburg-editor-1000.jpg" }} 1000w, {{ asset "/assets/img/aj-tilburg-editor.jpg" }} 1400w" sizes="(min-width: 1024px) 60rem, 90vw" width="1400" height="1312" alt="ODRMaker editor: a four-arm junction with its lanes and 15 curved turning lanes drawn over the aerial photo." fetchpriority="high">
+      <img src="{{ asset "/assets/img/aj-tilburg-editor.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-editor-700.jpg" }} 800w, {{ asset "/assets/img/aj-tilburg-editor-1000.jpg" }} 1000w, {{ asset "/assets/img/aj-tilburg-editor.jpg" }} 1400w" sizes="(min-width: 1024px) 60rem, 90vw" width="1400" height="1200" alt="ODRMaker editor: a four-arm junction with its lanes and 15 curved turning lanes drawn over the aerial photo." fetchpriority="high">
     </picture>
     <figcaption>Built by the agent and opened in ODRMaker: Blaakweg&nbsp;× Rillaersebaan, Tilburg, the Netherlands, with 15 fitted turns, 10 of them along painted guide lines. Imagery © Beeldmateriaal Nederland, PDOK</figcaption>
   </figure>
@@ -210,7 +210,7 @@ og_type: article
         <div class="step-text">
           <h3>Line up each arm</h3>
           <p>Each arm is cut out as a strip along its measured heading, with a grid in metres, so lanes run parallel and can be measured across. The line each arm is built on follows the paint with a 2.6–4.5 cm RMS deviation; every lane line is then measured on that frame.</p>
-          <ul class="chips" aria-label="Done by"><li class="chip chip--editor">ODRMaker</li></ul>
+          <ul class="chips" aria-label="Done by"><li class="chip chip--vlm">Claude</li><li class="chip chip--editor">ODRMaker</li></ul>
         </div>
       </li>
       <li class="step-item">
@@ -248,8 +248,8 @@ og_type: article
         <div class="step-text">
           <h3>Fit the turns to the paint</h3>
           <p>The default turns join two lanes with one curve and were up to 8.2 m off the painted paths; four of them ran over the kerbed islands. Each turn is now three smoothly joined curves with a fitted width, kept to the traced lines.</p>
-          <p>Of the 10 turns with guide paint, 9 follow it within 4–11 cm typically and 17–48 cm at the worst point; turns are fitted curves, so they are not held to the 25 cm boundary limit. The outer lane of the double right turn is off by up to 1.08 m where the painted lane widens to about 6.5 m. The other 5 have no guide paint and are smooth curves between measured lane ends. The edges of four turns run along the nose outlines of the islands, up to about 0.5 m inside the island outlines Claude marked on the photo and about 0–0.3 m against the kerb itself.</p>
-          <p>In this run, tracing, fitting and checking the turns were scripts Claude wrote on top of ODRMaker's tools and editor actions; they are not yet part of the MCP server.</p>
+          <p>Of the 10 turns with guide paint, 9 follow it within 4–11 cm typically and 17–48 cm at the worst point; turns are fitted curves, so they are not held to the 25 cm boundary limit. The outer lane of the double right turn is off by up to 1.08 m where the painted lane widens to about 6.5 m. The other 5 have no guide paint and are smooth curves between measured lane ends. The edges of four turns pass along the island noses: up to about 0.5 m into the island outlines Claude marked on the photo, and 0–0.3 m past the real kerb face over up to 4 m.</p>
+          <p>In this run, the line fits for the arms and the tracing, fitting and checking of the turns were scripts Claude wrote on top of ODRMaker's tools and editor actions; they are not yet part of the MCP server.</p>
           <ul class="chips" aria-label="Done by"><li class="chip chip--vlm">Claude</li><li class="chip chip--editor">ODRMaker</li></ul>
         </div>
       </li>
@@ -334,7 +334,7 @@ og_type: article
     <div class="section-head">
       <p class="eyebrow">The same checks also say no</p>
       <h2 id="runs-title">Three more junctions from November 2026.</h2>
-      <p>Before Tilburg we ran the agent on four new junctions with the current checks. Amersfoort passed with caveats; the three below did not pass cleanly.</p>
+      <p>Before Tilburg we ran the agent on four new junctions with the current checks. One, Amersfoort, passed with minor caveats; the other three did not pass cleanly.</p>
     </div>
     <ul class="grid grid--3 card-list runs">
       <li class="card run-card">
@@ -371,11 +371,11 @@ og_type: article
       <article class="card feature-shot">
         <figure class="shot">
           <img src="{{ asset "/assets/img/aj-smartvertex.jpg" }}" srcset="{{ asset "/assets/img/aj-smartvertex-700.jpg" }} 800w, {{ asset "/assets/img/aj-smartvertex.jpg" }} 1200w" sizes="(min-width: 1280px) 33rem, (min-width: 768px) calc(50vw - 4rem), calc(90vw - 3rem)" width="1200" height="750" alt="ODRMaker editor: a road extended by 87 m along the photo, with a card listing three places to check." loading="lazy" decoding="async">
-          <figcaption>Smart Vertex on a summer photo of Munich: the 87 m extension ends where the drawn road stops, right of the card; the road to the left was already in the map. Imagery © Bayerische Vermessungsverwaltung, CC BY 4.0</figcaption>
+          <figcaption>Smart Vertex on a summer photo of Munich: the 87 m extension ends where the drawn road stops, right of the card listing places to check; the road to the left was already in the map. Imagery © Bayerische Vermessungsverwaltung, CC BY 4.0</figcaption>
         </figure>
         <h3>Smart Vertex: extend a road along the photo</h3>
         <p>Right-click the end of a road, choose <em>Add Smart Vertex</em> and click up to 150 m ahead. ODRMaker follows the paint on the photo and extends the road with its lanes and markings in one undo step, then lists the places worth a look. No AI model is involved.</p>
-        <p>On a test set of 48 cases, 90.5% of the lane lines it followed were the right line, with a median of 0.10 m from the hand-drawn map. It keeps the road's existing lane layout and so far flags fewer than half of the changes in the markings ahead, so check those yourself.</p>
+        <p>On a test set of 48 cases, 90.5% of its highest-confidence lane lines were the right line, with a median of 0.10 m from the hand-drawn map. It keeps the road's existing lane layout and so far flags fewer than half of the changes in the markings ahead, so check those yourself.</p>
       </article>
       <article class="card feature-shot">
         <figure class="shot">
@@ -384,7 +384,7 @@ og_type: article
         </figure>
         <h3>Map roads with AI: a whole area from one click</h3>
         <p>Open the <em>AI</em> menu, choose <em>Map roads with AI</em> and click a start point. The panel shows the command to run in your Claude Code; Claude then maps the roads within 500 m through ODRMaker's MCP endpoint, and you apply the result as a single change. This feature already talks to Claude over MCP; the junction tools are being added to the same server.</p>
-        <p>Today it draws the reference lines of the roads between junctions; lanes come next, and the junctions can then be filled in with the mapping described above. On five test maps it covered 80% of the road length with a median error of 0.10 m and drew 14% extra road; these results fall short of our own acceptance targets. It also mapped both one-way streets in the tests as two-way.</p>
+        <p>Today it draws the reference lines of the roads between junctions; lanes come next, and the junctions can then be filled in with the mapping described above. On five test maps it covered 80% of the road length with a median error of 0.10 m and drew 14% extra road; these results fall short of our own acceptance targets. It did not yet recognise any road as one-way: on one test map it mapped both one-way streets as two-way.</p>
       </article>
     </div>
   </div>
@@ -403,7 +403,7 @@ og_type: article
       </li>
       <li class="card">
         <h3>Simple geometry for now</h3>
-        <p>Each arm is one straight line with one lane section. Curved arms and slip roads cannot be expressed yet, and turn pockets can only be approximated with lane widths. Turns are fitted to painted guide lines where there are any; the junction interior has no crossings or stop lines.</p>
+        <p>Each arm is one straight line with one lane section. Curved arms and slip roads cannot be expressed yet, and turn pockets can only be approximated with lane widths. Turns are fitted to painted guide lines where there are any. Crossings and stop lines inside the junction are not modelled yet.</p>
       </li>
       <li class="card">
         <h3>Not in the model</h3>
