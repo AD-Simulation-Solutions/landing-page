@@ -1371,6 +1371,15 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .feature-shot p { margin: 0 0 .75rem; }
 .feature-shot p:last-child { margin-bottom: 0; }
 
+/* before/after pair inside the step gallery */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.pair .shot figcaption { font-size: .8125rem; }
+@media (min-width: 900px) {
+  .steps-gallery > .step-item--pair { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .step-item--pair .pair { width: 100%; gap: 1.5rem; }
+  .step-item--pair .step-text { max-width: 48rem; }
+}
+
 /* ---------- Print ---------- */
 @media print {
   .skip-link, .nav-toggle, .nav-panel, .cta-band, .footer-nav, .footer-social, .toc, .hero-visual, .visual { display: none !important; }
