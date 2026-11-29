@@ -8,9 +8,9 @@ og_type: article
 <section class="page-head page-head--article" aria-labelledby="page-title">
   <div class="container">
     <p class="eyebrow">ODRMaker preview</p>
-    <h1 id="page-title">An AI assistant for mapping real junctions to OpenDRIVE.</h1>
-    <p class="lead">Connect the ODRMaker MCP server to Claude and give it the location of a junction. Claude fetches an aerial photo through ODRMaker, measures the lane lines with ODRMaker's tools, builds the model in the editor and checks it against the photo. Then you open the result, with that photo underneath, and correct what needs correcting.</p>
-    <p class="status-note"><strong>Status, November 2026:</strong> in development and tested on real junctions. Available as a pilot on request.</p>
+    <h1 id="page-title">Map real junctions to OpenDRIVE with Claude and ODRMaker.</h1>
+    <p class="lead">Connect the ODRMaker MCP server to your Claude and give it the location of a junction. Claude fetches an aerial photo through ODRMaker, measures the lane lines with ODRMaker's tools, builds the model in the editor and checks it against the photo. Then you open the result, with that photo underneath, and fix anything that is wrong.</p>
+    <p class="status-note"><strong>Status, November 2026:</strong> in development and tested on real junctions. In our test runs Claude Code called ODRMaker's tools directly; packaging them as the ODRMaker MCP server is under way. Available as a pilot on request.</p>
     <div class="actions">
       <a class="btn btn--primary" href="#try-title">Request a pilot</a>
       <a class="link-arrow" href="#how-title">How it works {% icon "arrow" %}</a>
@@ -21,10 +21,10 @@ og_type: article
 <div class="container hero-shot">
   <figure class="shot">
     <picture>
-      <source media="(max-width: 600px)" srcset="{{ asset "/assets/img/aj-tilburg-editor-core-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-editor-core.jpg" }} 1200w" sizes="calc(100vw - 2rem)" width="700" height="561">
-      <img src="{{ asset "/assets/img/aj-tilburg-editor.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-editor-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-editor-1000.jpg" }} 1000w, {{ asset "/assets/img/aj-tilburg-editor.jpg" }} 1400w" sizes="(min-width: 1024px) 60rem, calc(100vw - 2rem)" width="1400" height="1203" alt="ODRMaker editor: a four-arm junction with its lanes and 15 curved turning lanes drawn over the aerial photo." fetchpriority="high">
+      <source media="(max-width: 600px)" srcset="{{ asset "/assets/img/aj-tilburg-editor-core-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-editor-core.jpg" }} 1200w" sizes="90vw" width="700" height="561">
+      <img src="{{ asset "/assets/img/aj-tilburg-editor.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-editor-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-editor-1000.jpg" }} 1000w, {{ asset "/assets/img/aj-tilburg-editor.jpg" }} 1400w" sizes="(min-width: 1024px) 60rem, 90vw" width="1400" height="1255" alt="ODRMaker editor: a four-arm junction with its lanes and 15 curved turning lanes drawn over the aerial photo." fetchpriority="high">
     </picture>
-    <figcaption>Built by the agent and opened in ODRMaker: Blaakweg&nbsp;× Rillaersebaan, Tilburg, the Netherlands, with 15 turns fitted to the painted guide lines. Imagery © Beeldmateriaal Nederland, PDOK</figcaption>
+    <figcaption>Built by the agent and opened in ODRMaker: Blaakweg&nbsp;× Rillaersebaan, Tilburg, the Netherlands, with 15 fitted turns, 10 of them along painted guide lines. Imagery © Beeldmateriaal Nederland, PDOK</figcaption>
   </figure>
 </div>
 
@@ -33,14 +33,14 @@ og_type: article
     <div class="section-head">
       <p class="eyebrow">How you work with it</p>
       <h2 id="journey-title">From a point on the map to an OpenDRIVE file.</h2>
-      <p>Drawing a junction by hand means tracing each arm, lane and turn over an aerial image. With the tools connected, your agent does that part and you check its work.</p>
+      <p>Drawing a junction by hand means tracing each arm, lane and turn over an aerial image. With ODRMaker connected, Claude does that part and you check its work.</p>
     </div>
     <ol class="pipeline">
       <li class="pipeline-step">
         <span class="pipeline-marker">{% icon "exchange" %}</span>
         <div class="pipeline-body">
           <span class="pipeline-num" aria-hidden="true">01</span>
-          <h3>Connect ODRMaker</h3>
+          <h3>You connect ODRMaker</h3>
           <p>Add the ODRMaker MCP server to Claude; the measuring tools, the editor and the checks come with it.</p>
         </div>
       </li>
@@ -48,7 +48,7 @@ og_type: article
         <span class="pipeline-marker">{% icon "pin" %}</span>
         <div class="pipeline-body">
           <span class="pipeline-num" aria-hidden="true">02</span>
-          <h3>Name a junction</h3>
+          <h3>You name a junction</h3>
           <p>Coordinates or an address, and what the model is for.</p>
         </div>
       </li>
@@ -56,15 +56,15 @@ og_type: article
         <span class="pipeline-marker">{% icon "gauge" %}</span>
         <div class="pipeline-body">
           <span class="pipeline-num" aria-hidden="true">03</span>
-          <h3>The agent measures</h3>
-          <p>It fetches a licensed aerial photo and measures headings, lane lines and widths.</p>
+          <h3>Claude measures</h3>
+          <p>With ODRMaker's tools it fetches a licensed aerial photo and measures headings, lane lines and widths.</p>
         </div>
       </li>
       <li class="pipeline-step">
         <span class="pipeline-marker">{% icon "builder" %}</span>
         <div class="pipeline-body">
           <span class="pipeline-num" aria-hidden="true">04</span>
-          <h3>It builds the model</h3>
+          <h3>Claude builds</h3>
           <p>Arms, lanes and turning lanes, created through the editor's own actions.</p>
         </div>
       </li>
@@ -72,7 +72,7 @@ og_type: article
         <span class="pipeline-marker">{% icon "scan-alert" %}</span>
         <div class="pipeline-body">
           <span class="pipeline-num" aria-hidden="true">05</span>
-          <h3>It checks itself</h3>
+          <h3>Claude checks</h3>
           <p>Rebuilds when a check fails, or reports what it could not fix.</p>
         </div>
       </li>
@@ -87,12 +87,12 @@ og_type: article
     </ol>
     <ul class="grid grid--2 card-list deliverables">
       <li class="card">
-        <h3>The routine goes to the agent</h3>
+        <h3>What the agent does</h3>
         <p>Fetching and georeferencing the photo, measuring each arm, building lanes and turns, and the first rounds of checking and rebuilding.</p>
       </li>
       <li class="card">
-        <h3>The judgement stays with you</h3>
-        <p>Which junction, what the model is for, anything the photo cannot settle, and the final review.</p>
+        <h3>What you decide</h3>
+        <p>Which junction, what the model is for, anything the photo cannot settle, and the final review. It is a tool you run, not a mapping service: the models and the decisions stay with you.</p>
       </li>
     </ul>
   </div>
@@ -103,7 +103,7 @@ og_type: article
     <div class="section-head">
       <p class="eyebrow">Under the hood</p>
       <h2 id="how-title">How the agent divides the work.</h2>
-      <p>Two sides work together. Claude is the agent and the eyes: it plans the run and decides what things on the photo are. The ODRMaker MCP server brings everything else: the measuring tools, the editor and the checks. In our runs the agent was Claude Code, Anthropic's coding agent.</p>
+      <p>Claude is the agent: it plans the run, decides what things on the photo are, and writes a junction specification, every arm, lane and turn with its measured values. The ODRMaker MCP server does the measuring, building and checking. In our runs the agent was Claude Code, Anthropic's coding agent.</p>
     </div>
 
     <div class="agent-flow" role="group" aria-label="Diagram: how Claude and the ODRMaker MCP server divide the work">
@@ -142,7 +142,7 @@ og_type: article
             <div>
               <p class="odr-sub">Editor</p>
               <ul>
-                <li>Creates roads, lanes and turning lanes</li>
+                <li>Builds roads, lanes and turning lanes from the specification</li>
                 <li>Runs its validators</li>
                 <li>Saves the .xodr with its imagery source</li>
               </ul>
@@ -152,7 +152,7 @@ og_type: article
       </ul>
       <div class="flow-node flow-node--check">
         <span class="flow-tag flow-tag--check">ODRMaker · checks</span>
-        <p>Model against paint, paint against model, road surface, lane reachability, editor views.</p>
+        <p>Model against paint, paint against model, road surface, lane reachability, editor views, save and reload.</p>
         <p class="flow-loop"><span aria-hidden="true">↺</span> A check fails: Claude fixes the specification and builds again, or reports what still fails.</p>
       </div>
       <div class="flow-node flow-node--person">
@@ -171,7 +171,7 @@ og_type: article
         <p>The same positions measured with ODRMaker's tools.</p>
       </div>
     </div>
-    <p class="note">ODRMaker's measuring tools are classical image processing, not trained models. Claude is the only AI in the loop, both as the agent and when it reads image crops. Each lane position, width and heading in the specification carries its source: the tool, the place along the road and the measured value.</p>
+    <p class="note">ODRMaker's measuring tools are classical image processing, not trained models. Each lane position, width and heading in the specification records its source: the tool, the place along the road and the measured value.</p>
   </div>
 </section>
 
@@ -179,37 +179,37 @@ og_type: article
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">One real run, step by step</p>
-      <h2 id="steps-title">Tilburg: four arms, fifteen measured turns.</h2>
-      <p>Blaakweg&nbsp;× Rillaersebaan, a signalised junction of two dual carriageways in the Netherlands, with dashed guide lines painted through the junction. The pictures below are what ODRMaker's tools and editor produced during the run.</p>
+      <h2 id="steps-title">Tilburg: 4 arms, 15 fitted turns.</h2>
+      <p>Blaakweg&nbsp;× Rillaersebaan, a signalised junction of two dual carriageways in the Netherlands, with dashed guide lines painted through the junction. The pictures below are what the tools and the editor produced during the run.</p>
     </div>
     <ol class="steps-gallery">
       <li class="step-item">
         <figure class="shot">
-          <img src="{{ asset "/assets/img/aj-tilburg-ortho.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-ortho-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-ortho.jpg" }} 1000w" sizes="(min-width: 1120px) 34rem, (min-width: 900px) calc(50vw - 3.5rem), calc(100vw - 2rem)" width="1000" height="1000" alt="Aerial photo of the junction from directly above, with a 10 m grid." loading="lazy" decoding="async">
+          <img src="{{ asset "/assets/img/aj-tilburg-ortho.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-ortho-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-ortho.jpg" }} 1000w" sizes="(min-width: 1120px) 34rem, (min-width: 900px) calc(50vw - 3.5rem), 90vw" width="1000" height="1000" alt="Aerial photo of the junction from directly above, with a 10 m grid." loading="lazy" decoding="async">
         </figure>
         <div class="step-text">
           <h3>Fetch a photo it is allowed to use</h3>
-          <p>A 150 m patch of the 2026 Dutch national aerial photo, which has 8 cm pixels; the agent worked at 9.3 cm per pixel. ODRMaker's licence check lets through only layers that allow derived works. OpenStreetMap is a hint only: here it listed three lanes on two approaches where the photo shows four, and the photo wins.</p>
+          <p>A 150 m patch of the 2026 Dutch national aerial photo. ODRMaker's licence check lets through only imagery that allows derived works; OpenStreetMap is used as a hint only.</p>
           <ul class="chips" aria-label="Done by"><li class="chip chip--editor">ODRMaker</li></ul>
         </div>
       </li>
       <li class="step-item">
         <figure class="shot">
-          <img src="{{ asset "/assets/img/aj-tilburg-evidence.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-evidence-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-evidence.jpg" }} 969w" sizes="(min-width: 1120px) 34rem, (min-width: 900px) calc(50vw - 3.5rem), calc(100vw - 2rem)" width="969" height="969" alt="The photo with the pavement tinted blue, painted markings in yellow and numbered candidate lines in red." loading="lazy" decoding="async">
+          <img src="{{ asset "/assets/img/aj-tilburg-evidence.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-evidence-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-evidence.jpg" }} 1000w" sizes="(min-width: 1120px) 34rem, (min-width: 900px) calc(50vw - 3.5rem), 90vw" width="1000" height="1000" alt="The photo with the pavement tinted blue, painted markings in yellow and numbered candidate lines in red." loading="lazy" decoding="async">
         </figure>
         <div class="step-text">
           <h3>Find the paint</h3>
-          <p>ODRMaker tints what could be pavement blue, marks paint yellow and numbers 82 candidate lines in red. It is noisy on purpose; this is raw evidence, and the model comes later.</p>
+          <p>ODRMaker tints what could be pavement blue, marks paint yellow and numbers 82 candidate lines in red. It is deliberately noisy: raw evidence, before any model.</p>
           <ul class="chips" aria-label="Done by"><li class="chip chip--editor">ODRMaker</li></ul>
         </div>
       </li>
       <li class="step-item">
         <figure class="shot">
-          <img src="{{ asset "/assets/img/aj-tilburg-ribbon.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-ribbon-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-ribbon.jpg" }} 981w" sizes="(min-width: 1120px) 34rem, (min-width: 900px) calc(50vw - 3.5rem), calc(100vw - 2rem)" width="981" height="617" alt="The south arm straightened into a horizontal strip with a metre grid: four incoming lanes with arrows, a grass median and the outgoing lane." loading="lazy" decoding="async">
+          <img src="{{ asset "/assets/img/aj-tilburg-ribbon.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-ribbon-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-ribbon.jpg" }} 981w" sizes="(min-width: 1120px) 34rem, (min-width: 900px) calc(50vw - 3.5rem), 90vw" width="981" height="617" alt="The south arm straightened into a horizontal strip with a grid in metres: four incoming lanes with arrows, a grass median and the outgoing lane." loading="lazy" decoding="async">
         </figure>
         <div class="step-text">
           <h3>Straighten each arm</h3>
-          <p>Each arm is unrolled into a strip with a metre grid, so lanes run parallel and can be measured across. The line each arm is built on follows the paint with a 2.6–4.5 cm RMS deviation; every lane line is then measured on that frame.</p>
+          <p>Each arm is unrolled into a strip with a grid in metres, so lanes run parallel and can be measured across. The line each arm is built on follows the paint with a 2.6–4.5 cm RMS deviation; every lane line is then measured on that frame.</p>
           <ul class="chips" aria-label="Done by"><li class="chip chip--editor">ODRMaker</li></ul>
         </div>
       </li>
@@ -219,56 +219,57 @@ og_type: article
         </figure>
         <div class="step-text">
           <h3>Decide what it means</h3>
-          <p>Claude reads crops like this one. On the south approach the arrows say left, through, through, right; OpenStreetMap had three lanes. Claude also decides where each arm starts, which lines are kerbs, and which painted curves guide which turn.</p>
+          <p>Claude reads crops like this one. On the south approach the arrows say left, through, through, right; OpenStreetMap listed three lanes there, and the photo wins. Claude also decides where each arm starts, which lines are kerbs, and which painted curves guide which turn.</p>
           <ul class="chips" aria-label="Done by"><li class="chip chip--vlm">Claude's vision</li></ul>
         </div>
       </li>
       <li class="step-item">
         <figure class="shot">
-          <img src="{{ asset "/assets/img/aj-tilburg-guides.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-guides-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-guides.jpg" }} 1000w" sizes="(min-width: 1120px) 34rem, (min-width: 900px) calc(50vw - 3.5rem), calc(100vw - 2rem)" width="1000" height="944" alt="The junction centre with a metre grid and the traced guide lines in magenta: the curved dashed lines of the double left turn and the double right turn, and the kerb edge lines at the corners." loading="lazy" decoding="async">
+          <img src="{{ asset "/assets/img/aj-tilburg-guides.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-guides-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-guides.jpg" }} 1000w" sizes="(min-width: 1120px) 34rem, (min-width: 900px) calc(50vw - 3.5rem), 90vw" width="1000" height="944" alt="The junction centre with a 5 m grid and the traced guide lines in magenta over yellow paint points: the curved dashed lines of the double left and double right turns, and the kerb edge lines at the corners." loading="lazy" decoding="async">
         </figure>
         <div class="step-text">
-          <h3>Measure the turns, not just the arms</h3>
-          <p>Claude points at each painted guide line and kerb edge; the tools trace it on the paint, dash by dash. The traced lines follow the paint with a 3–16 cm RMS deviation. They become the targets the turning lanes are fitted to.</p>
-          <ul class="chips" aria-label="Done by"><li class="chip chip--vlm">Claude's vision</li><li class="chip chip--editor">ODRMaker</li></ul>
+          <h3>Measure the turns</h3>
+          <p>Claude points at each painted guide line and kerb edge; a trace follows it on the paint, dash by dash. The traced lines follow the paint with a 3–16 cm RMS deviation and become the targets the turning lanes are fitted to.</p>
+          <ul class="chips" aria-label="Done by"><li class="chip chip--vlm">Claude</li><li class="chip chip--editor">ODRMaker</li></ul>
         </div>
       </li>
       <li class="step-item step-item--pair">
         <div class="pair">
           <figure class="shot">
-            <img src="{{ asset "/assets/img/aj-tilburg-turns-before.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-turns-before-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-turns-before.jpg" }} 1000w" sizes="(min-width: 1200px) 36rem, calc(50vw - 2rem)" width="1000" height="890" alt="First build: the default turning lanes drawn as red centrelines and white edges, many of them far from the measured guide paint." loading="lazy" decoding="async">
+            <img src="{{ asset "/assets/img/aj-tilburg-turns-before.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-turns-before-400.jpg" }} 400w, {{ asset "/assets/img/aj-tilburg-turns-before-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-turns-before.jpg" }} 1000w" sizes="(min-width: 1200px) 36rem, (min-width: 480px) calc(45vw - .375rem), 90vw" width="1000" height="890" alt="First build: the default turning lanes drawn as red centrelines and white edges, many of them far from the yellow guide paint." loading="lazy" decoding="async">
             <figcaption>Build 1, default turns</figcaption>
           </figure>
           <figure class="shot">
-            <img src="{{ asset "/assets/img/aj-tilburg-turns-after.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-turns-after-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-turns-after.jpg" }} 1000w" sizes="(min-width: 1200px) 36rem, calc(50vw - 2rem)" width="1000" height="890" alt="Final build: the fitted turning lanes, red centrelines and white edges, lying on the measured guide paint." loading="lazy" decoding="async">
-            <figcaption>Build 6, measured turns</figcaption>
+            <img src="{{ asset "/assets/img/aj-tilburg-turns-after.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-turns-after-400.jpg" }} 400w, {{ asset "/assets/img/aj-tilburg-turns-after-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-turns-after.jpg" }} 1000w" sizes="(min-width: 1200px) 36rem, (min-width: 480px) calc(45vw - .375rem), 90vw" width="1000" height="890" alt="Final build: the fitted turning lanes, red centrelines and white edges, lying on the yellow guide paint and the blue lane-line continuations." loading="lazy" decoding="async">
+            <figcaption>Build 6, fitted turns</figcaption>
           </figure>
         </div>
         <div class="step-text">
           <h3>Fit the turns to the paint</h3>
-          <p>The default turns join two lanes with one curve and were up to 8.2 m off the painted paths; four of them ran over the kerbed islands. Each turn is now three smoothly joined curves with a measured width, fitted to the traced lines and kept off the islands. Red is the turn's centreline, white its edges, yellow the measured guide paint.</p>
-          <p>14 of 15 turns lie within 0.17–0.48 m of their measured path, with medians of 4–14 cm. The outer lane of the double right turn is off by up to 1.08 m where the painted lane widens to about 6.5 m. Five turns have no guide paint and are smooth curves between measured ends.</p>
+          <p>The default turns join two lanes with one curve and were up to 8.2 m off the painted paths; four of them ran over the kerbed islands. Each turn is now three smoothly joined curves with a fitted width, kept to the traced lines. Red is a turn's centreline, white its edges, yellow the guide paint, blue lane lines continued through the junction mouth, magenta the measured lane centre.</p>
+          <p>Of the 10 turns with guide paint, 9 stay within 17–48 cm of it at worst and 4–14 cm typically. The outer lane of the double right turn is off by up to 1.08 m where the painted lane widens to about 6.5 m. The other 5 have no guide paint and are smooth curves between measured lane ends. The edges of four turns run along the nose outlines of the islands, up to about 0.4 m inside them.</p>
+          <p>In this run, tracing, fitting and checking the turns were scripts Claude wrote on top of ODRMaker's tools and editor actions; they are not yet part of the MCP server.</p>
           <ul class="chips" aria-label="Done by"><li class="chip chip--vlm">Claude</li><li class="chip chip--editor">ODRMaker</li></ul>
         </div>
       </li>
       <li class="step-item">
         <figure class="shot">
-          <img src="{{ asset "/assets/img/aj-tilburg-overlay.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-overlay-400.jpg" }} 400w, {{ asset "/assets/img/aj-tilburg-overlay.jpg" }} 770w" sizes="(min-width: 1120px) 34rem, (min-width: 900px) calc(50vw - 3.5rem), calc(100vw - 2rem)" width="770" height="770" alt="The checking tool's view: model lane boundaries in yellow on the detected paint in green, turning lanes in orange." loading="lazy" decoding="async">
+          <img src="{{ asset "/assets/img/aj-tilburg-overlay.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-overlay-400.jpg" }} 400w, {{ asset "/assets/img/aj-tilburg-overlay.jpg" }} 770w" sizes="(min-width: 1120px) 34rem, (min-width: 900px) calc(50vw - 3.5rem), 90vw" width="770" height="770" alt="The checking tool's view: model lane boundaries in yellow on the detected paint in green, turning lanes in orange." loading="lazy" decoding="async">
         </figure>
         <div class="step-text">
           <h3>Check the model against the photo</h3>
-          <p>Yellow is the model, green the detected paint, orange the turns, and red paint the model does not explain. All boundaries the detector confirms pass the paint check, the worst at 16 cm; one dashed line has too few dashes in range to confirm, and the report names it. No lane or turn runs 6 m or more off the pavement.</p>
+          <p>Yellow is the model, green the detected paint, orange the turns, and red paint the model does not explain. All boundaries the detector confirms pass the paint check, the worst at 16 cm; one dashed line has too few dashes in range to confirm, and the report names it. No lane or turn runs off the pavement.</p>
           <ul class="chips" aria-label="Done by"><li class="chip chip--editor">ODRMaker</li></ul>
         </div>
       </li>
       <li class="step-item">
         <figure class="shot">
-          <img src="{{ asset "/assets/img/aj-tilburg-editor-ne.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-editor-ne-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-editor-ne.jpg" }} 1200w" sizes="(min-width: 1120px) 34rem, (min-width: 900px) calc(50vw - 3.5rem), calc(100vw - 2rem)" width="1200" height="961" alt="ODRMaker editor, zoomed into the north-east corner: the two lanes of the right turn follow the kerb on the asphalt, and the island stays uncovered." loading="lazy" decoding="async">
+          <img src="{{ asset "/assets/img/aj-tilburg-editor-ne.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-editor-ne-700.jpg" }} 700w, {{ asset "/assets/img/aj-tilburg-editor-ne.jpg" }} 1200w" sizes="(min-width: 1120px) 34rem, (min-width: 900px) calc(50vw - 3.5rem), 90vw" width="1200" height="930" alt="ODRMaker editor, zoomed into the north-east corner: the two lanes of the right turn follow the kerb on the asphalt, and the island stays uncovered." loading="lazy" decoding="async">
         </figure>
         <div class="step-text">
           <h3>Open it where you will review it</h3>
-          <p>The file opens in ODRMaker over the same photo, and the agent photographs and inspects each corner. The model has 19 roads, 21 driving lanes and 15 turns; all lanes are reachable and the validators are clean. The arms were right at build 1; builds 2 to 6 refined the turns.</p>
-          <p><strong>Accepted</strong> by our criteria, with the one turn above named as off target. In this run the turn fitting was a script the agent wrote on top of ODRMaker's editor actions; it is not yet part of the MCP server.</p>
+          <p>The file opens in ODRMaker over the same photo; the agent takes a screenshot of each corner and inspects it. The model has 19 roads, 21 driving lanes and 15 turns; all lanes are reachable and the validators are clean. The arms were right at build 1; builds 2 to 6 refined the turns.</p>
+          <p><strong>Accepted</strong> by our criteria, with the one turn above named as off target.</p>
           <ul class="chips" aria-label="Done by"><li class="chip chip--editor">ODRMaker</li><li class="chip">You</li></ul>
         </div>
       </li>
@@ -280,37 +281,7 @@ og_type: article
   </div>
 </section>
 
-<section class="section" aria-labelledby="editor-title">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">Also in the editor</p>
-      <h2 id="editor-title">The same tools, one click away.</h2>
-      <p>The measuring tools are part of ODRMaker, so they also work inside the editor. Two features built on them are in development alongside the junction mapping.</p>
-    </div>
-    <div class="grid grid--2 feature-shots">
-      <article class="card feature-shot">
-        <figure class="shot">
-          <img src="{{ asset "/assets/img/aj-smartvertex.jpg" }}" srcset="{{ asset "/assets/img/aj-smartvertex-700.jpg" }} 700w, {{ asset "/assets/img/aj-smartvertex.jpg" }} 1400w" sizes="(min-width: 1024px) 36rem, calc(100vw - 2rem)" width="1400" height="467" alt="ODRMaker editor: a road extended by 87 m along the photo, with a card listing three places to check." loading="lazy" decoding="async">
-          <figcaption>Smart Vertex on a summer photo of Munich. Imagery © Bayerische Vermessungsverwaltung, CC BY 4.0</figcaption>
-        </figure>
-        <h3>Smart Vertex: extend a road along the photo</h3>
-        <p>Right-click the end of a road, choose <em>Add Smart Vertex</em> and click up to 150 m ahead. ODRMaker follows the paint on the photo and extends the road with its lanes and markings in one undo step, then lists the places worth a look. No AI model is involved.</p>
-        <p>On a test set of 48 cases it found a clear paint line 90.5% of the time, with a median of 0.10 m from the hand-drawn map. It keeps the road's existing lane layout, so a change in the markings ahead is one of the places it asks you to check.</p>
-      </article>
-      <article class="card feature-shot">
-        <figure class="shot">
-          <img src="{{ asset "/assets/img/aj-ai-mapping.jpg" }}" srcset="{{ asset "/assets/img/aj-ai-mapping-700.jpg" }} 700w, {{ asset "/assets/img/aj-ai-mapping.jpg" }} 1200w" sizes="(min-width: 1024px) 36rem, calc(100vw - 2rem)" width="1200" height="1031" alt="ODRMaker editor with the AI mapping panel waiting for Claude Code and showing the command to run, over a map with a 500 m circle around the start point." loading="lazy" decoding="async">
-          <figcaption>The AI mapping panel, waiting for Claude Code; no model was run for this picture. Imagery © Bayerische Vermessungsverwaltung, CC BY 4.0</figcaption>
-        </figure>
-        <h3>Map roads with AI: a whole area from one click</h3>
-        <p>Open the <em>AI</em> menu, choose <em>Map roads with AI</em> and click a start point. The panel shows the command to run in your Claude Code; Claude then maps the roads within 500 m through the ODRMaker MCP server, and you apply the result in one undo step.</p>
-        <p>Today it draws the reference lines of the roads between junctions; lanes and junction interiors are the next stages. On five test maps it covered 80% of the road length with a median error of 0.10 m, and it does not yet recognise one-way streets reliably.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section section--soft" aria-labelledby="checks-title">
+<section class="section" aria-labelledby="checks-title">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">Before you see it</p>
@@ -328,7 +299,7 @@ og_type: article
       </li>
       <li class="card">
         <h3>Road surface</h3>
-        <p>No lane other than a median, and no turn, may run 6 m or more off the pavement. This check exists because of the mistake below.</p>
+        <p>No lane other than a median, and no turn, may run 6 m or more off the pavement.</p>
       </li>
       <li class="card">
         <h3>Lane reachability</h3>
@@ -336,39 +307,22 @@ og_type: article
       </li>
       <li class="card">
         <h3>Editor views</h3>
-        <p>The file is opened in ODRMaker and photographed at each corner of the junction, not only where the model is known to be good.</p>
+        <p>The file is opened in ODRMaker and a screenshot is taken at each corner of the junction, not only where the model is known to be good.</p>
       </li>
       <li class="card">
         <h3>Save and reload</h3>
         <p>The file is saved and loaded again with the editor's own reader. It is not yet validated against the external ASAM schema.</p>
       </li>
     </ul>
-    <p class="note">Our first run reported a 9.1 cm median accuracy. That was the photo's pixel size, not the model's error, so we withdrew the figure and rewrote these checks. The pipeline has been run on junctions in the Netherlands, Germany, Belgium and Switzerland.</p>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="defect-title">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">The mistake behind the surface check</p>
-      <h2 id="defect-title">A right turn across the grass.</h2>
-      <p>An earlier model of a junction in Lelystad was accepted on the strength of its lane lines, although one turn ran off the road.</p>
-    </div>
-    <div class="grid grid--2 shot-pair">
+    <div class="grid grid--2 shot-pair defect-row">
       <figure class="shot">
-        <img src="{{ asset "/assets/img/ai-junction-lelystad-defect.jpg" }}" width="680" height="500" alt="ODRMaker editor close-up of a turning lane drawn over grass." loading="lazy" decoding="async">
-        <figcaption>The south-to-east right turn cuts across a grass island; the real slip road loops further out. Dark areas are the medians in the model. Circle added by us. Imagery © Beeldmateriaal Nederland, PDOK</figcaption>
+        <img src="{{ asset "/assets/img/ai-junction-lelystad-defect.jpg" }}" srcset="{{ asset "/assets/img/ai-junction-lelystad-defect-400.jpg" }} 400w, {{ asset "/assets/img/ai-junction-lelystad-defect.jpg" }} 680w" sizes="(min-width: 1120px) 36rem, (min-width: 768px) calc(50vw - 4rem), 90vw" width="680" height="500" alt="ODRMaker editor close-up of a turning lane drawn over grass." loading="lazy" decoding="async">
+        <figcaption>Lelystad, an earlier model: the south-to-east right turn cuts across a grass island; the real slip road loops further out. Dark areas are the medians. Circle added by us. Imagery © Beeldmateriaal Nederland, PDOK</figcaption>
       </figure>
       <div class="prose defect-story">
-        <h3>How it slipped through</h3>
-        <p>The real right turn uses a separate, curved slip road, which the pipeline cannot model. The turn was left in the list anyway, so the builder joined the two lanes with a curve through the island.</p>
-        <p>The check of that time counted boundaries: “1 of 16 connector boundaries leaving the pavement”. Measured as road surface, the same turn ran <strong>12 m in one piece over grass</strong>.</p>
-        <h3>What changed</h3>
-        <ul>
-          <li>The road-surface check: 6 m or more off the pavement fails the run.</li>
-          <li>A turn the pipeline cannot draw is removed, not left to the builder.</li>
-          <li>The editor view is now part of each run.</li>
-        </ul>
+        <h3>Why the road-surface check exists</h3>
+        <p>An earlier model in Lelystad was accepted on the strength of its lane lines. The real right turn uses a curved slip road, which the pipeline cannot model, but the turn was left in, so the builder drew it through the island. The check of that time reported <code>connector boundaries leaving the pavement: 1 of 16</code>. Measured as road surface, the turn ran <strong>12 m in one piece over grass</strong>.</p>
+        <p>Since then, a turn the pipeline cannot draw is removed instead of left to the builder, and the road-surface check and the editor views are part of each run. Our first run also reported a 9.1 cm median accuracy; that was the photo's pixel size, not the model's error, so we withdrew the figure and rewrote the checks.</p>
       </div>
     </div>
   </div>
@@ -379,33 +333,63 @@ og_type: article
     <div class="section-head">
       <p class="eyebrow">The same checks also say no</p>
       <h2 id="runs-title">Three more junctions from November 2026.</h2>
-      <p>Before Tilburg, in the last week of November 2026, we ran the agent on four new junctions with the current checks. One, in Amersfoort, passed with caveats; the other three ended as follows.</p>
+      <p>Before Tilburg we ran the agent on four new junctions with the current checks. Amersfoort passed with caveats; the three below did not pass cleanly.</p>
     </div>
     <ul class="grid grid--3 card-list runs">
       <li class="card run-card">
-        <img src="{{ asset "/assets/img/aj-run-zwolle-stadshagen.jpg" }}" srcset="{{ asset "/assets/img/aj-run-zwolle-stadshagen-400.jpg" }} 400w, {{ asset "/assets/img/aj-run-zwolle-stadshagen.jpg" }} 800w" sizes="(min-width: 960px) 24rem, (min-width: 600px) calc(40vw - 1.5rem), calc(100vw - 2rem)" width="800" height="641" alt="Editor view of a four-arm junction in Zwolle with the model's lanes and turns over the photo." loading="lazy" decoding="async">
+        <img src="{{ asset "/assets/img/aj-run-zwolle-stadshagen.jpg" }}" srcset="{{ asset "/assets/img/aj-run-zwolle-stadshagen-400.jpg" }} 400w, {{ asset "/assets/img/aj-run-zwolle-stadshagen.jpg" }} 800w" sizes="(min-width: 960px) 24rem, (min-width: 600px) calc(40vw - 1.5rem), 90vw" width="800" height="641" alt="Editor view of a four-arm junction in Zwolle with the model's lanes and turns over the photo." loading="lazy" decoding="async">
         <h3>Zwolle (NL), Hasselterweg&nbsp;× Stadshagenallee</h3>
         <p class="run-status run-status--no">Not accepted</p>
-        <p>4 arms, 15 turning movements, no turn on grass. Two of the 26 boundaries the detector confirmed measured 26 and 34 cm, over the 25 cm limit: a dashed line beside a pavement seam, and a median kerb where the paint detector mistakes grass speckle for paint. 5 builds.</p>
+        <p>Four arms and 15 turning movements, none on grass. Two of the 26 boundaries the detector confirmed measured 26 and 34 cm, over the 25 cm limit: a dashed line beside a pavement seam, and a median kerb where the detector mistakes grass speckle for paint.</p>
       </li>
       <li class="card run-card">
-        <img src="{{ asset "/assets/img/aj-run-selzach.jpg" }}" srcset="{{ asset "/assets/img/aj-run-selzach-400.jpg" }} 400w, {{ asset "/assets/img/aj-run-selzach.jpg" }} 800w" sizes="(min-width: 960px) 24rem, (min-width: 600px) calc(40vw - 1.5rem), calc(100vw - 2rem)" width="800" height="641" alt="Editor view of a four-arm junction in Selzach, Switzerland, with the model's lanes and twelve turning lanes over the photo." loading="lazy" decoding="async">
+        <img src="{{ asset "/assets/img/aj-run-selzach.jpg" }}" srcset="{{ asset "/assets/img/aj-run-selzach-400.jpg" }} 400w, {{ asset "/assets/img/aj-run-selzach.jpg" }} 800w" sizes="(min-width: 960px) 24rem, (min-width: 600px) calc(40vw - 1.5rem), 90vw" width="800" height="641" alt="Editor view of a four-arm junction in Selzach, Switzerland, with the model's lanes and twelve turning lanes over the photo." loading="lazy" decoding="async">
         <h3>Selzach (CH), Bielstrasse</h3>
         <p class="run-status run-status--open">Open question</p>
-        <p>12 turning movements on Swiss imagery. Worst boundary 9 cm on the painted main road, 23 cm on the pavement edges of the unpainted side roads. The road-surface check flags one shoulder; the agent traced that to the check, which takes the lane width at the flared mouth, and left the geometry as it was. By the agent's own measurement the model meets the limits, but it is not formally accepted.</p>
+        <p>Worst boundary 9 cm on the painted main road. The road-surface check flags one shoulder where a side road flares out; the agent judged the check, not the model, to be wrong and left the geometry. Within the limits by its own measurement, but not formally accepted.</p>
       </li>
       <li class="card run-card">
-        <img src="{{ asset "/assets/img/aj-run-zwolle-belvedere.jpg" }}" srcset="{{ asset "/assets/img/aj-run-zwolle-belvedere-400.jpg" }} 400w, {{ asset "/assets/img/aj-run-zwolle-belvedere.jpg" }} 800w" sizes="(min-width: 960px) 24rem, (min-width: 600px) calc(40vw - 1.5rem), calc(100vw - 2rem)" width="800" height="641" alt="Editor view of a T-junction in Zwolle with a dual-carriageway main road and a one-way pair from the north." loading="lazy" decoding="async">
+        <img src="{{ asset "/assets/img/aj-run-zwolle-belvedere.jpg" }}" srcset="{{ asset "/assets/img/aj-run-zwolle-belvedere-400.jpg" }} 400w, {{ asset "/assets/img/aj-run-zwolle-belvedere.jpg" }} 800w" sizes="(min-width: 960px) 24rem, (min-width: 600px) calc(40vw - 1.5rem), 90vw" width="800" height="641" alt="Editor view of a T-junction in Zwolle with a dual-carriageway main road and a one-way pair from the north." loading="lazy" decoding="async">
         <h3>Zwolle (NL), Hasselterweg&nbsp;× Belvédèrelaan</h3>
         <p class="run-status run-status--no">Not accepted</p>
-        <p>A T-junction, 2 builds, worst painted boundary 14 cm. The road-surface check counted several lanes and turns as off the pavement, where a tree row shades the asphalt. Claude saw lane dashes and a car there, but the run follows the measurement, so it is not accepted. A photo from another date would settle it.</p>
+        <p>A T-junction, worst painted boundary 14 cm. The road-surface check counted several lanes and turns as off the pavement, where a tree row shades the asphalt. Claude saw lane dashes and a car there, but the run follows the measurement, so it is not accepted.</p>
       </li>
     </ul>
     <p class="note">For these test runs we let the agent pick the junctions itself, from traffic-signal locations and overview photos, to try it on junctions we had not chosen. In normal use you name the junction. Imagery: Tilburg and Zwolle © Beeldmateriaal Nederland, PDOK; Selzach © swisstopo.</p>
   </div>
 </section>
 
-<section class="section" aria-labelledby="limits-title">
+<section class="section" aria-labelledby="editor-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Also in the editor</p>
+      <h2 id="editor-title">Related tools, one click away.</h2>
+      <p>ODRMaker's measuring tools also power two features inside the editor, in development alongside the junction mapping.</p>
+    </div>
+    <div class="grid grid--2 feature-shots">
+      <article class="card feature-shot">
+        <figure class="shot">
+          <img src="{{ asset "/assets/img/aj-smartvertex.jpg" }}" srcset="{{ asset "/assets/img/aj-smartvertex-700.jpg" }} 700w, {{ asset "/assets/img/aj-smartvertex.jpg" }} 1200w" sizes="(min-width: 1024px) 36rem, (min-width: 768px) calc(50vw - 4rem), 90vw" width="1200" height="750" alt="ODRMaker editor: a road extended by 87 m along the photo, with a card listing three places to check." loading="lazy" decoding="async">
+          <figcaption>Smart Vertex on a summer photo of Munich. Imagery © Bayerische Vermessungsverwaltung, CC BY 4.0</figcaption>
+        </figure>
+        <h3>Smart Vertex: extend a road along the photo</h3>
+        <p>Right-click the end of a road, choose <em>Add Smart Vertex</em> and click up to 150 m ahead. ODRMaker follows the paint on the photo and extends the road with its lanes and markings in one undo step, then lists the places worth a look. No AI model is involved.</p>
+        <p>On a test set of 48 cases, 90.5% of the lane lines it followed were the right line, with a median of 0.10 m from the hand-drawn map. It keeps the road's existing lane layout and so far flags fewer than half of the changes in the markings ahead, so check those yourself.</p>
+      </article>
+      <article class="card feature-shot">
+        <figure class="shot">
+          <img src="{{ asset "/assets/img/aj-ai-mapping.jpg" }}" srcset="{{ asset "/assets/img/aj-ai-mapping-700.jpg" }} 700w, {{ asset "/assets/img/aj-ai-mapping.jpg" }} 1200w" sizes="(min-width: 1024px) 36rem, (min-width: 768px) calc(50vw - 4rem), 90vw" width="1200" height="750" alt="ODRMaker editor with the AI mapping panel waiting for Claude Code and showing the command to run." loading="lazy" decoding="async">
+          <figcaption>The AI mapping panel, waiting for Claude Code; no model was run for this picture. Imagery © Bayerische Vermessungsverwaltung, CC BY 4.0</figcaption>
+        </figure>
+        <h3>Map roads with AI: a whole area from one click</h3>
+        <p>Open the <em>AI</em> menu, choose <em>Map roads with AI</em> and click a start point. The panel shows the command to run in your Claude Code; Claude then maps the roads within 500 m through ODRMaker's MCP server, and you apply the result as a single change.</p>
+        <p>Today it draws the reference lines of the roads between junctions; lanes come next, and the junctions can then be filled in with the mapping described above. On five test maps it covered 80% of the road length with a median error of 0.10 m and drew 14% extra road, short of our own acceptance targets, and it mapped both one-way streets in the tests as two-way.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft" aria-labelledby="limits-title">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">Limits</p>
@@ -414,11 +398,11 @@ og_type: article
     <ul class="grid grid--2 card-list">
       <li class="card">
         <h3>It needs paint and light</h3>
-        <p>Typically 10–20 cm where a boundary has its own paint and the arm is well lit; the acceptance limit is 25 cm. A junction without lane markings is not suitable, and trees or deep shadow need a photo from another date.</p>
+        <p>Typically 10–20 cm where a boundary has its own paint and the arm is well lit; the acceptance limit is 25 cm. A junction without lane markings is not suitable, and trees or deep shadow need imagery from another date.</p>
       </li>
       <li class="card">
         <h3>Simple geometry for now</h3>
-        <p>Each arm is one straight line with one lane section. Curved arms and slip roads cannot be expressed yet, and turn pockets can only be approximated with lane widths. The junction interior is turning lanes only, without crossings or stop lines.</p>
+        <p>Each arm is one straight line with one lane section. Curved arms and slip roads cannot be expressed yet, and turn pockets can only be approximated with lane widths. Turns are fitted to painted guide lines where there are any; the junction interior has no crossings or stop lines.</p>
       </li>
       <li class="card">
         <h3>Not in the model</h3>
@@ -426,13 +410,13 @@ og_type: article
       </li>
       <li class="card">
         <h3>It needs your Claude</h3>
-        <p>The ODRMaker MCP server brings the tools; the agent is your own Claude, which ODRMaker does not include.</p>
+        <p>The ODRMaker MCP server brings the tools; the agent is your own Claude, which ODRMaker does not include. Our runs used Claude Code.</p>
       </li>
     </ul>
   </div>
 </section>
 
-<section class="section section--soft" aria-labelledby="try-title">
+<section class="section" aria-labelledby="try-title">
   <div class="container try-grid">
     <div class="try-text">
       <div class="section-head">

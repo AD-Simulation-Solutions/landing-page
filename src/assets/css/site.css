@@ -1245,12 +1245,9 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 }
 .flow-tag--agent { background: var(--brand); color: #fff; }
 .flow-tag--vlm { background: #fde7d7; color: #7c2d12; }
-.flow-tag--cv { background: var(--tint-line); color: #1e3a8a; }
 .flow-tag--editor { background: #dcfce7; color: #14532d; }
 .flow-tag--check { background: var(--navy); color: #fff; }
 .flow-role--vlm { border-top: 3px solid var(--orange); }
-.flow-role--cv { border-top: 3px solid var(--blue); }
-.flow-role--editor { border-top: 3px solid #16a34a; }
 @media (min-width: 900px) {
   .flow-roles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
   /* the agent fans out to all three roles, and all three feed the checks */
@@ -1280,8 +1277,8 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .stat-value { color: var(--ink); font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
 .stat-card--eye { border-top: 3px solid var(--orange); }
 .stat-card--eye .stat-value { color: #9a3412; }
-.stat-card--tool { border-top: 3px solid var(--blue); }
-.stat-card--tool .stat-value { color: var(--brand); }
+.stat-card--tool { border-top: 3px solid #16a34a; }
+.stat-card--tool .stat-value { color: #14532d; }
 .split-facts .card p:last-child { margin: 0; }
 .defect-story h3:first-child { margin-top: 0; }
 /* step-by-step gallery */
@@ -1292,7 +1289,7 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .step-text h3 { margin: 0 0 .5rem; font-size: 1.1875rem; }
 .step-text h3::before {
   counter-increment: step;
-  content: counter(step, decimal-leading-zero);
+  content: counter(step, decimal-leading-zero) / "";
   display: block;
   margin-bottom: .375rem;
   color: var(--brand);
@@ -1303,13 +1300,12 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .step-text p { margin: 0 0 .75rem; color: var(--text); }
 .step-text .chips { margin-top: .5rem; }
 .chip--vlm { border-color: #fbd0b0; background: #fde7d7; color: #7c2d12; }
-.chip--cv { border-color: var(--tint-line); background: var(--tint); color: #1e3a8a; }
 .chip--editor { border-color: #bbf7d0; background: #dcfce7; color: #14532d; }
 @media (min-width: 900px) {
   .step-item { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
-  .step-item .shot { justify-self: start; width: 100%; max-width: 34rem; }
-  .step-item .shot--small { max-width: 24rem; }
-  .step-item:nth-child(even) .shot { order: 2; justify-self: end; }
+  .step-item > .shot { justify-self: start; width: 100%; max-width: 34rem; }
+  .step-item > .shot--small { max-width: 24rem; }
+  .step-item:nth-child(even) > .shot { order: 2; justify-self: end; }
 }
 .section--soft .callout { background: #fff; }
 /* other runs */
@@ -1337,7 +1333,7 @@ html.nav-open, html.nav-open body { overflow: hidden; }
   .grid--3.check-cards > .card > * { grid-column: auto; }
   .grid--3.check-cards > .card > h3 { margin-top: 0; }
   .grid--3 > .run-card { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto auto 1fr; }
-  .grid--3.runs > .card.run-card > img { grid-column: 1; grid-row: 1 / span 3; height: 100%; object-fit: cover; border-bottom: 0; border-right: 1px solid var(--line); }
+  .grid--3.runs > .card.run-card > img { grid-column: 1; grid-row: 1 / span 3; align-self: start; border-bottom: 0; border-right: 1px solid var(--line); }
   .grid--3.runs > .card.run-card > :not(img) { grid-column: 2; }
   .grid--3 > .run-card > .run-status { grid-row: 1; justify-self: start; }
   .grid--3 > .run-card > h3 { grid-row: 2; }
@@ -1362,9 +1358,10 @@ html.nav-open, html.nav-open body { overflow: hidden; }
   .flow-roles.flow-roles--two { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   .agent-flow > .flow-roles--two::after { left: calc((100% - 1.5rem) / 6 - 1px); right: calc((100% - 1.5rem) / 3 - 1px); }
   .agent-flow > .flow-roles--two + .flow-node--check::before { left: calc((100% - 1.5rem) / 6 - 3px); right: calc((100% - 1.5rem) / 3 - 3px); }
+  .agent-flow > .flow-roles--two + .flow-node--check::after { top: -1rem; height: calc(1rem - 2px); width: 2px; margin-left: -1px; border: 0; background: var(--brand); }
 }
 /* editor features */
-.feature-shots { align-items: start; }
+.feature-shots { align-items: stretch; }
 .feature-shot .shot { margin-bottom: 1.25rem; }
 .feature-shot .shot img { box-shadow: var(--shadow-sm); }
 .feature-shot h3 { margin: 0 0 .5rem; font-size: 1.125rem; }
@@ -1374,6 +1371,9 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 /* before/after pair inside the step gallery */
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 .pair .shot figcaption { font-size: .8125rem; }
+@media (max-width: 479.98px) {
+  .pair { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+}
 @media (min-width: 900px) {
   .steps-gallery > .step-item--pair { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .step-item--pair .pair { width: 100%; gap: 1.5rem; }
