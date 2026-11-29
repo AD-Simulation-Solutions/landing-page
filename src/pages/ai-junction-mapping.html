@@ -21,7 +21,7 @@ og_type: article
 <div class="container hero-shot">
   <figure class="shot">
     <picture>
-      <source media="(max-width: 600px)" srcset="{{ asset "/assets/img/aj-tilburg-editor-core-700.jpg" }} 800w, {{ asset "/assets/img/aj-tilburg-editor-core.jpg" }} 1200w" sizes="90vw" width="800" height="641">
+      <source media="(max-width: 600px)" srcset="{{ asset "/assets/img/aj-tilburg-editor-core-700.jpg" }} 800w, {{ asset "/assets/img/aj-tilburg-editor-core.jpg" }} 1200w" sizes="90vw" width="800" height="640">
       <img src="{{ asset "/assets/img/aj-tilburg-editor.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-editor-700.jpg" }} 800w, {{ asset "/assets/img/aj-tilburg-editor-1000.jpg" }} 1000w, {{ asset "/assets/img/aj-tilburg-editor.jpg" }} 1400w" sizes="(min-width: 1024px) 60rem, 90vw" width="1400" height="1312" alt="ODRMaker editor: a four-arm junction with its lanes and 15 curved turning lanes drawn over the aerial photo." fetchpriority="high">
     </picture>
     <figcaption>Built by the agent and opened in ODRMaker: Blaakweg&nbsp;× Rillaersebaan, Tilburg, the Netherlands, with 15 fitted turns, 10 of them along painted guide lines. Imagery © Beeldmateriaal Nederland, PDOK</figcaption>
@@ -33,7 +33,7 @@ og_type: article
     <div class="section-head">
       <p class="eyebrow">How you work with it</p>
       <h2 id="journey-title">From a point on the map to an OpenDRIVE file.</h2>
-      <p>Drawing a junction by hand means tracing each arm, lane and turn over an aerial image.</p>
+      <p>Drawing a junction by hand means tracing each arm, lane and turn over an aerial image. With the MCP server, Claude does that tracing and you review the result.</p>
     </div>
     <ol class="pipeline">
       <li class="pipeline-step">
@@ -205,11 +205,11 @@ og_type: article
       </li>
       <li class="step-item">
         <figure class="shot">
-          <img src="{{ asset "/assets/img/aj-tilburg-ribbon.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-ribbon-700.jpg" }} 800w, {{ asset "/assets/img/aj-tilburg-ribbon.jpg" }} 981w" sizes="(min-width: 1120px) 34rem, (min-width: 900px) calc(50vw - 3.5rem), 90vw" width="981" height="617" alt="The south arm straightened into a horizontal strip with a grid in metres: four incoming lanes with arrows, a grass median and the outgoing lane." loading="lazy" decoding="async">
+          <img src="{{ asset "/assets/img/aj-tilburg-ribbon.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-ribbon-700.jpg" }} 800w, {{ asset "/assets/img/aj-tilburg-ribbon.jpg" }} 981w" sizes="(min-width: 1120px) 34rem, (min-width: 900px) calc(50vw - 3.5rem), 90vw" width="981" height="617" alt="The south arm cut out as a horizontal strip with a grid in metres: four incoming lanes with arrows, a grass median and the outgoing lane." loading="lazy" decoding="async">
         </figure>
         <div class="step-text">
-          <h3>Straighten each arm</h3>
-          <p>Each arm is unrolled into a strip with a grid in metres, so lanes run parallel and can be measured across. The line each arm is built on follows the paint with a 2.6–4.5 cm RMS deviation; every lane line is then measured on that frame.</p>
+          <h3>Line up each arm</h3>
+          <p>Each arm is cut out as a strip along its measured heading, with a grid in metres, so lanes run parallel and can be measured across. The line each arm is built on follows the paint with a 2.6–4.5 cm RMS deviation; every lane line is then measured on that frame.</p>
           <ul class="chips" aria-label="Done by"><li class="chip chip--editor">ODRMaker</li></ul>
         </div>
       </li>
@@ -248,7 +248,7 @@ og_type: article
         <div class="step-text">
           <h3>Fit the turns to the paint</h3>
           <p>The default turns join two lanes with one curve and were up to 8.2 m off the painted paths; four of them ran over the kerbed islands. Each turn is now three smoothly joined curves with a fitted width, kept to the traced lines.</p>
-          <p>Of the 10 turns with guide paint, 9 follow it within 4–11 cm typically and 17–48 cm at the worst point; turns are fitted curves, so they are not held to the 25 cm boundary limit. The outer lane of the double right turn is off by up to 1.08 m where the painted lane widens to about 6.5 m. The other 5 have no guide paint and are smooth curves between measured lane ends. The edges of four turns run along the nose outlines of the islands, up to about 0.5 m inside the hand-drawn outlines and about 0–0.3 m against the kerb itself.</p>
+          <p>Of the 10 turns with guide paint, 9 follow it within 4–11 cm typically and 17–48 cm at the worst point; turns are fitted curves, so they are not held to the 25 cm boundary limit. The outer lane of the double right turn is off by up to 1.08 m where the painted lane widens to about 6.5 m. The other 5 have no guide paint and are smooth curves between measured lane ends. The edges of four turns run along the nose outlines of the islands, up to about 0.5 m inside the island outlines Claude marked on the photo and about 0–0.3 m against the kerb itself.</p>
           <p>In this run, tracing, fitting and checking the turns were scripts Claude wrote on top of ODRMaker's tools and editor actions; they are not yet part of the MCP server.</p>
           <ul class="chips" aria-label="Done by"><li class="chip chip--vlm">Claude</li><li class="chip chip--editor">ODRMaker</li></ul>
         </div>
@@ -259,7 +259,7 @@ og_type: article
         </figure>
         <div class="step-text">
           <h3>Check the model against the photo</h3>
-          <p>Yellow is the model's lane boundaries, blue its reference lines, green the detected paint, orange the turns, and red paint the model does not explain, here hatching and corner paint outside the lanes, which the report lists. All boundaries the detector confirms pass the paint check, the worst at 16 cm; one dashed line has too few dashes in range to confirm, and the report names it. No lane or turn runs off the pavement.</p>
+          <p>Yellow is the model's lane boundaries, green the detected paint, orange the turns, and red paint the model does not explain, here hatching and corner paint outside the lanes, which the report lists. All boundaries the detector confirms pass the paint check, the worst at 16 cm; one dashed line has too few dashes in range to confirm, and the report names it. No lane or turn runs off the pavement.</p>
           <ul class="chips" aria-label="Done by"><li class="chip chip--editor">ODRMaker</li></ul>
         </div>
       </li>
@@ -300,7 +300,7 @@ og_type: article
       </li>
       <li class="card">
         <h3>Road surface</h3>
-        <p>No driving lane, shoulder or turn may run 6 m or more off the pavement; medians and similar strips are exempt.</p>
+        <p>No driving lane, shoulder or turn may leave the pavement for a stretch of 6 m or more; medians and similar strips are exempt.</p>
       </li>
       <li class="card">
         <h3>Lane reachability</h3>
@@ -384,7 +384,7 @@ og_type: article
         </figure>
         <h3>Map roads with AI: a whole area from one click</h3>
         <p>Open the <em>AI</em> menu, choose <em>Map roads with AI</em> and click a start point. The panel shows the command to run in your Claude Code; Claude then maps the roads within 500 m through ODRMaker's MCP endpoint, and you apply the result as a single change. This feature already talks to Claude over MCP; the junction tools are being added to the same server.</p>
-        <p>Today it draws the reference lines of the roads between junctions; lanes come next, and the junctions can then be filled in with the mapping described above. On five test maps it covered 80% of the road length with a median error of 0.10 m and drew 14% extra road, short of our own acceptance targets, and it mapped both one-way streets in the tests as two-way.</p>
+        <p>Today it draws the reference lines of the roads between junctions; lanes come next, and the junctions can then be filled in with the mapping described above. On five test maps it covered 80% of the road length with a median error of 0.10 m and drew 14% extra road; these results fall short of our own acceptance targets. It also mapped both one-way streets in the tests as two-way.</p>
       </article>
     </div>
   </div>
