@@ -1281,6 +1281,11 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .stat-card--tool .stat-value { color: #14532d; }
 .split-facts .card p:last-child { margin: 0; }
 .defect-story h3:first-child { margin-top: 0; }
+.defect-row { margin-top: 2rem; }
+@media (min-width: 768px) {
+  .defect-row { margin-top: 3rem; }
+}
+.pair-legend { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: .8125rem; }
 /* step-by-step gallery */
 .steps-gallery { display: grid; gap: 3rem; list-style: none; counter-reset: step; }
 .step-item { display: grid; gap: 1.25rem; align-items: center; }
