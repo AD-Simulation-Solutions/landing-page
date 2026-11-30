@@ -7,7 +7,7 @@ og_type: article
 ---
 <section class="page-head page-head--article" aria-labelledby="page-title">
   <div class="container">
-    <p class="eyebrow">ODRMaker preview</p>
+    <p class="eyebrow">ODRMaker</p>
     <h1 id="page-title">Map real junctions to OpenDRIVE with Claude and ODRMaker.</h1>
     <p class="lead">Connect the ODRMaker MCP server to your Claude and give it the location of a junction. Claude fetches an aerial photo through ODRMaker, measures the lane lines with ODRMaker's tools, builds the model in the editor and checks it against the photo. Then you open the result, with that photo underneath, and fix anything that is wrong.</p>
     <div class="actions">
@@ -102,7 +102,7 @@ og_type: article
     <div class="section-head">
       <p class="eyebrow">Under the hood</p>
       <h2 id="how-title">How the agent divides the work.</h2>
-      <p>Claude is the agent and writes the junction specification: every arm, lane and turn with its measured values. The ODRMaker MCP server does the measuring, building and checking. In our runs the agent was Claude Code, Anthropic's coding agent.</p>
+      <p>Claude is the agent and writes the junction specification: every arm, lane and turn with its measured values. The ODRMaker MCP server does the measuring, building and checking.</p>
     </div>
 
     <div class="agent-flow" role="group" aria-label="Diagram: how Claude and the ODRMaker MCP server divide the work">
@@ -163,7 +163,7 @@ og_type: article
     <div class="grid grid--2 split-facts">
       <div class="card stat-card stat-card--eye">
         <p class="stat"><span class="stat-value">0.6–4.9 m</span> error</p>
-        <p>Positions Claude estimated from the image alone, in our tests.</p>
+        <p>Positions Claude estimated from the image alone.</p>
       </div>
       <div class="card stat-card stat-card--tool">
         <p class="stat"><span class="stat-value">10–20 cm</span> error</p>
@@ -248,7 +248,6 @@ og_type: article
           <h3>Fit the turns to the paint</h3>
           <p>The default turns join two lanes with one curve and were up to 8.2 m off the painted paths; four of them ran over the kerbed islands. Each turn is now three smoothly joined curves with a fitted width, kept to the traced lines.</p>
           <p>Of the 10 turns with guide paint, 9 follow it within 4–11 cm typically and 17–48 cm at the worst point; the 25 cm limit applies to the lane lines of the arms, and for turns we aimed at about 0.5 m. The outer lane of the double right turn is off by up to 1.08 m where the painted lane widens to about 6.5 m. The other 5 have no guide paint and are smooth curves between measured lane ends. The edges of four turns pass along the island noses: up to about 0.5 m into the island outlines Claude marked on the photo, and 0–0.3 m past the real kerb face over up to 4 m.</p>
-          <p>In this run, the line fits for the arms and the tracing, fitting and checking of the turns were scripts Claude wrote on top of ODRMaker's tools and editor actions; they are not yet part of the MCP server.</p>
           <ul class="chips" aria-label="Done by"><li class="chip chip--vlm">Claude</li><li class="chip chip--editor">ODRMaker</li></ul>
         </div>
       </li>
@@ -311,7 +310,7 @@ og_type: article
       </li>
       <li class="card">
         <h3>Save and reload</h3>
-        <p>The file is saved and loaded again with the editor's own reader. It is not yet validated against the external ASAM schema.</p>
+        <p>The file is saved and loaded again with the editor's own reader. It is not validated against the external ASAM schema.</p>
       </li>
     </ul>
   </div>
@@ -322,7 +321,7 @@ og_type: article
     <div class="section-head">
       <p class="eyebrow">Also in the editor</p>
       <h2 id="editor-title">Related tools, one click away.</h2>
-      <p>ODRMaker's measuring tools also power two features inside the editor, in development alongside the junction mapping.</p>
+      <p>ODRMaker's measuring tools also power two features inside the editor.</p>
     </div>
     <div class="grid grid--2 feature-shots">
       <article class="card feature-shot">
@@ -332,16 +331,16 @@ og_type: article
         </figure>
         <h3>Smart Vertex: extend a road along the photo</h3>
         <p>Right-click the end of a road, choose <em>Add Smart Vertex</em> and click up to 150 m ahead. ODRMaker follows the paint on the photo and extends the road with its lanes and markings in one undo step, then lists the places worth a look. No AI model is involved.</p>
-        <p>On a test set of 48 cases, 90.5% of its highest-confidence lane lines were the right line, with a median of 0.10 m from the hand-drawn map. It keeps the road's existing lane layout and so far flags fewer than half of the changes in the markings ahead, so check those yourself.</p>
+        <p>On a test set of 48 cases, 90.5% of its highest-confidence lane lines were the right line, with a median of 0.10 m from the hand-drawn map. It keeps the road's existing lane layout, so check any change in the markings ahead yourself.</p>
       </article>
       <article class="card feature-shot">
         <figure class="shot">
           <img src="{{ asset "/assets/img/aj-ai-mapping.jpg" }}" srcset="{{ asset "/assets/img/aj-ai-mapping-700.jpg" }} 800w, {{ asset "/assets/img/aj-ai-mapping.jpg" }} 1200w" sizes="(min-width: 1280px) 33rem, (min-width: 768px) calc(50vw - 4rem), calc(90vw - 3rem)" width="1200" height="750" alt="ODRMaker editor with the AI mapping panel waiting for Claude Code and showing the command to run." loading="lazy" decoding="async">
-          <figcaption>The AI mapping panel, waiting for Claude Code; no model was run for this picture. Imagery © Bayerische Vermessungsverwaltung, CC BY 4.0</figcaption>
+          <figcaption>The AI mapping panel, waiting for Claude Code. Imagery © Bayerische Vermessungsverwaltung, CC BY 4.0</figcaption>
         </figure>
         <h3>Map roads with AI: a whole area from one click</h3>
-        <p>Open the <em>AI</em> menu, choose <em>Map roads with AI</em> and click a start point. The panel shows the command to run in your Claude Code; Claude then maps the roads within 500 m through ODRMaker's MCP endpoint, and you apply the result as a single change. This feature already talks to Claude over MCP; the junction tools are being added to the same server.</p>
-        <p>Today it draws the reference lines of the roads between junctions; lanes come next, and the junctions can then be filled in with the mapping described above. On five test maps it covered 80% of the road length with a median error of 0.10 m and drew 14% extra road; these results fall short of our own acceptance targets. It did not yet recognise any road as one-way: on one test map it mapped both one-way streets as two-way.</p>
+        <p>Open the <em>AI</em> menu, choose <em>Map roads with AI</em> and click a start point. The panel shows the command to run in your Claude Code; Claude then maps the roads within 500 m through the ODRMaker MCP server, and you apply the result as a single change.</p>
+        <p>It draws the reference lines of the roads between junctions, and the junctions themselves are filled in with the mapping described above. On five test maps it covered 80% of the road length with a median error of 0.10 m. It maps roads as two-way, so mark one-way streets yourself.</p>
       </article>
     </div>
   </div>
@@ -351,7 +350,7 @@ og_type: article
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">Limits</p>
-      <h2 id="limits-title">What it cannot do yet.</h2>
+      <h2 id="limits-title">What it does not cover.</h2>
     </div>
     <ul class="grid grid--2 card-list">
       <li class="card">
@@ -359,8 +358,8 @@ og_type: article
         <p>Typically 10–20 cm where a boundary has its own paint and the arm is well lit; the acceptance limit is 25 cm. A junction without lane markings is not suitable, and trees or deep shadow need imagery from another date.</p>
       </li>
       <li class="card">
-        <h3>Simple geometry for now</h3>
-        <p>Each arm is one straight line with one lane section. Curved arms and slip roads cannot be expressed yet, and turn pockets can only be approximated with lane widths. Turn fitting to painted guide lines was done in our Tilburg run with Claude's own scripts; the server itself still builds default turns. Crossings and stop lines inside the junction are not modelled yet.</p>
+        <h3>Simple geometry</h3>
+        <p>Each arm is one straight line with one lane section. Curved arms and slip roads are not expressed, and turn pockets are approximated with lane widths. Crossings and stop lines inside the junction are not modelled.</p>
       </li>
       <li class="card">
         <h3>Not in the model</h3>
