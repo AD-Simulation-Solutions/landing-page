@@ -315,52 +315,10 @@ og_type: article
         <p>The file is saved and loaded again with the editor's own reader. It is not yet validated against the external ASAM schema.</p>
       </li>
     </ul>
-    <div class="grid grid--2 shot-pair defect-row">
-      <figure class="shot">
-        <img src="{{ asset "/assets/img/ai-junction-lelystad-defect.jpg" }}" srcset="{{ asset "/assets/img/ai-junction-lelystad-defect-400.jpg" }} 400w, {{ asset "/assets/img/ai-junction-lelystad-defect.jpg" }} 680w" sizes="(min-width: 1120px) 36rem, (min-width: 768px) calc(50vw - 4rem), 90vw" width="680" height="500" alt="ODRMaker editor close-up of a turning lane drawn over grass." loading="lazy" decoding="async">
-        <figcaption>Lelystad, an earlier model: the south-to-east right turn cuts across a grass island; the real slip road loops further out. Dark areas are the medians. Circle added by us. Imagery © Beeldmateriaal Nederland, PDOK</figcaption>
-      </figure>
-      <div class="prose defect-story">
-        <h3>Why the road-surface check exists</h3>
-        <p>An earlier model in Lelystad was accepted on the strength of its lane lines. The real right turn uses a curved slip road, which the pipeline cannot model, but the turn was left in, so the builder drew it through the island. The check of that time reported <code>connector boundaries leaving the pavement: 1 of 16</code>. Measured as road surface, the turn ran <strong>12 m in one piece over grass</strong>.</p>
-        <p>Since then, a turn the pipeline cannot draw is removed instead of left to the builder, and the road-surface check and the editor views are part of each run. Our first run also reported a 9.1 cm median accuracy; that was the photo's pixel size, not the model's error, so we withdrew the figure and rewrote the checks.</p>
-      </div>
-    </div>
   </div>
 </section>
 
-<section class="section section--soft" aria-labelledby="runs-title">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">The same checks also say no</p>
-      <h2 id="runs-title">Three more junctions from November 2026.</h2>
-      <p>Before Tilburg we ran the agent on four new junctions with the current checks. One, Amersfoort, passed with minor caveats; these are the three that did not pass cleanly.</p>
-    </div>
-    <ul class="grid grid--3 card-list runs">
-      <li class="card run-card">
-        <img src="{{ asset "/assets/img/aj-run-zwolle-stadshagen.jpg" }}" srcset="{{ asset "/assets/img/aj-run-zwolle-stadshagen-400.jpg" }} 400w, {{ asset "/assets/img/aj-run-zwolle-stadshagen.jpg" }} 800w" sizes="(min-width: 960px) 24rem, (min-width: 600px) calc(40vw - 1.5rem), 90vw" width="800" height="631" alt="Editor view of a four-arm junction in Zwolle with the model's lanes and turns over the photo." loading="lazy" decoding="async">
-        <h3>Zwolle (NL), Hasselterweg&nbsp;× Stadshagenallee</h3>
-        <p class="run-status run-status--no">Not accepted</p>
-        <p>Four arms and 15 turning movements, none on grass. Two of the 26 boundaries the detector confirmed measured 26 and 34 cm, over the 25 cm limit: a dashed line beside a pavement seam, and a median kerb where the detector mistakes grass speckle for paint.</p>
-      </li>
-      <li class="card run-card">
-        <img src="{{ asset "/assets/img/aj-run-selzach.jpg" }}" srcset="{{ asset "/assets/img/aj-run-selzach-400.jpg" }} 400w, {{ asset "/assets/img/aj-run-selzach.jpg" }} 800w" sizes="(min-width: 960px) 24rem, (min-width: 600px) calc(40vw - 1.5rem), 90vw" width="800" height="631" alt="Editor view of a four-arm junction in Selzach, Switzerland, with the model's lanes and twelve turning lanes over the photo." loading="lazy" decoding="async">
-        <h3>Selzach (CH), Bielstrasse</h3>
-        <p class="run-status run-status--open">Open question</p>
-        <p>Worst boundary 9 cm on the painted main road. The road-surface check flags one shoulder on the main road where the arm mouth flares out; the agent judged the check, not the model, to be wrong and left the geometry. Within the limits by its own measurement, but not formally accepted.</p>
-      </li>
-      <li class="card run-card">
-        <img src="{{ asset "/assets/img/aj-run-zwolle-belvedere.jpg" }}" srcset="{{ asset "/assets/img/aj-run-zwolle-belvedere-400.jpg" }} 400w, {{ asset "/assets/img/aj-run-zwolle-belvedere.jpg" }} 800w" sizes="(min-width: 960px) 24rem, (min-width: 600px) calc(40vw - 1.5rem), 90vw" width="800" height="631" alt="Editor view of a T-junction in Zwolle with a dual-carriageway main road and a one-way pair from the north." loading="lazy" decoding="async">
-        <h3>Zwolle (NL), Hasselterweg&nbsp;× Belvédèrelaan</h3>
-        <p class="run-status run-status--no">Not accepted</p>
-        <p>A T-junction, worst painted boundary 14 cm. The road-surface check counted several lanes and turns as off the pavement, where a tree row shades the asphalt. Claude saw lane dashes and a car there, but the run follows the measurement, so it is not accepted.</p>
-      </li>
-    </ul>
-    <p class="note">For these test runs we let the agent pick the junctions itself, from traffic-signal locations and overview photos, to try it on junctions we had not chosen. In normal use you name the junction. Imagery: Tilburg and Zwolle © Beeldmateriaal Nederland, PDOK; Selzach © swisstopo.</p>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="editor-title">
+<section class="section section--soft" aria-labelledby="editor-title">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">Also in the editor</p>
@@ -390,7 +348,7 @@ og_type: article
   </div>
 </section>
 
-<section class="section section--soft" aria-labelledby="limits-title">
+<section class="section" aria-labelledby="limits-title">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">Limits</p>
@@ -417,7 +375,7 @@ og_type: article
   </div>
 </section>
 
-<section class="section" aria-labelledby="try-title">
+<section class="section section--soft" aria-labelledby="try-title">
   <div class="container try-grid">
     <div class="try-text">
       <div class="section-head">
