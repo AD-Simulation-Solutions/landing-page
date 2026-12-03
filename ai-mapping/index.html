@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Mapping — Real Roads to OpenDRIVE from Aerial Imagery | ADSS</title>
+<meta name="description" content="Real roads as ASAM OpenDRIVE: mapped by AI in ODRMaker from open aerial imagery and checked by an engineer. Free sample of up to 500 m at your location.">
+<link rel="canonical" href="https://adss.ai/ai-mapping/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ADSS">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="AI Mapping — Real Roads to OpenDRIVE from Aerial Imagery | ADSS">
+<meta property="og:description" content="Real roads as ASAM OpenDRIVE: mapped by AI in ODRMaker from open aerial imagery and checked by an engineer. Free sample of up to 500 m at your location.">
+<meta property="og:url" content="https://adss.ai/ai-mapping/">
+<meta property="og:image" content="https://adss.ai/assets/img/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ADSS — Real-world traffic scenarios for ADAS &amp; AD validation">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=a30febc040" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=d58347c764">
+<link rel="stylesheet" href="/assets/css/site.css?v=324e68f884">
+<script src="/assets/js/site.js?v=191a4ecf27" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-bar">
+    <a class="brand" href="/"><img src="/assets/img/logo.svg?v=c167e9c3c1" width="92" height="28" alt="ADSS home"></a>
+    <nav class="site-nav" aria-label="Main">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><svg class="icon icon-menu icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon icon-close icon-shut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="nav-panel" id="site-menu">
+        <ul class="nav-list">
+          <li><a href="/technology/">Technology</a></li>
+          <li><a href="/odrmaker/">ODRMaker</a></li>
+          <li><a href="/ai-mapping/" aria-current="page">AI Mapping</a></li>
+          <li><a href="/traffic-intelligence/">Traffic Intelligence</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/news/">News</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm nav-cta" href="/contact/">Request a pilot</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="page-head" aria-labelledby="page-title">
+  <div class="container">
+    <p class="eyebrow">AI mapping · Early access</p>
+    <h1 id="page-title">Real roads in OpenDRIVE, mapped by AI.</h1>
+    <p class="lead">Send us a location. ODRMaker's AI maps the road from open aerial imagery, with every lane, its width and its markings. An engineer checks the result, and you get a standard .xodr file for your simulator.</p>
+    <div class="actions page-head-actions">
+      <a class="btn btn--primary" href="#request" data-pick="Free sample">Get a free sample of your location</a>
+      <a class="btn btn--outline" href="#request" data-pick="Live demo">Book a 20-minute live demo</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" aria-labelledby="video-title">
+  <div class="container">
+    <h2 class="visually-hidden" id="video-title">The AI mapping a road</h2>
+    <figure class="video">
+      <video controls playsinline preload="none" poster="/assets/img/ai-mapping-poster.jpg?v=39d346e8a4" width="1920" height="1080" aria-describedby="video-caption">
+        <source src="/assets/video/ai-mapping.mp4?v=8c13321e5f" type="video/mp4">
+      </video>
+      <figcaption id="video-caption">A real session in ODRMaker, sped up, no sound (1:59): the AI maps a road stretch by stretch, past a junction and under a motorway bridge. Imagery: Geobasis NRW, dl-de/zero-2.0.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section section--soft" aria-labelledby="file-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">What you get</p>
+      <h2 id="file-title">A road model you can open, check and edit.</h2>
+      <p>Standard ASAM OpenDRIVE 1.8, with nothing proprietary in it. Switch the imagery off, and what remains is the road.</p>
+    </div>
+    <div class="pair">
+      <figure class="shot">
+        <img src="/assets/img/ai-mapping-over-photo.jpg?v=a137351b29" srcset="/assets/img/ai-mapping-over-photo-700.jpg?v=e77c1d5cc4 700w, /assets/img/ai-mapping-over-photo.jpg?v=a137351b29 1200w" sizes="(min-width: 1280px) 37rem, (min-width: 768px) calc(50vw - 3rem), calc(100vw - 2rem)" width="1200" height="624" alt="ODRMaker: mapped roads with their lanes and markings drawn over the aerial photo, around a signalised junction that is still empty." loading="lazy" decoding="async">
+        <figcaption>Over the aerial photo</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/assets/img/ai-mapping-imagery-off.jpg?v=5e68725c38" srcset="/assets/img/ai-mapping-imagery-off-700.jpg?v=3bc7b87cbf 700w, /assets/img/ai-mapping-imagery-off.jpg?v=5e68725c38 1200w" sizes="(min-width: 1280px) 37rem, (min-width: 768px) calc(50vw - 3rem), calc(100vw - 2rem)" width="1200" height="624" alt="The same view with the imagery switched off: four road pieces with their lanes and markings on a dark grid, and a gap where the junction is." loading="lazy" decoding="async">
+        <figcaption>Imagery off: plain OpenDRIVE</figcaption>
+      </figure>
+    </div>
+    <p class="pair-note">Roads from the session in the video, opened in ODRMaker. The junction in the middle is not in the model yet: junctions are still built by our engineer. Imagery: Geobasis NRW, dl-de/zero-2.0.</p>
+
+    <ul class="grid grid--3 card-list">
+      <li class="card">
+        <span class="icon-tile"><svg class="icon icon-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15.5 4.5 19.5 8.5 9 19l-5 1 1-5z"/><path d="m13.5 6.5 4 4"/></svg></span>
+        <h3>Road geometry</h3>
+        <p>The reference line as lines, arcs and spirals, fitted to the paint and the kerbs in the image.</p>
+      </li>
+      <li class="card">
+        <span class="icon-tile"><svg class="icon icon-classes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="3.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><path d="M7 13.5 10.8 20H3.2z"/><rect x="13.5" y="13.5" width="7" height="7" rx="3.5"/></svg></span>
+        <h3>Every lane</h3>
+        <p>Driving lanes, shoulders, medians, bike lanes, sidewalks and parking lanes, each with its type and its width measured along the road.</p>
+      </li>
+      <li class="card">
+        <span class="icon-tile"><svg class="icon icon-roadmap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 21V3.5"/><path d="M5 4h11.5l-2 4 2 4H5"/></svg></span>
+        <h3>Lane sections</h3>
+        <p>A new section wherever a lane opens or closes: turn pockets, merges, the start of a hard shoulder.</p>
+      </li>
+      <li class="card">
+        <span class="icon-tile"><svg class="icon icon-standards" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="m10 12.5-2 2 2 2M14 12.5l2 2-2 2"/></svg></span>
+        <h3>Road markings</h3>
+        <p>Solid, broken and double lines on each lane boundary, as they are painted.</p>
+      </li>
+      <li class="card">
+        <span class="icon-tile"><svg class="icon icon-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15.5-5-5L5 21"/></svg></span>
+        <h3>Imagery source in the file</h3>
+        <p>The imagery layer, its licence and its capture date are written into the file header, so you always know what the model was traced from.</p>
+      </li>
+      <li class="card">
+        <span class="icon-tile"><svg class="icon icon-scan-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7.5V5A1.5 1.5 0 0 1 5 3.5h2.5M16.5 3.5H19A1.5 1.5 0 0 1 20.5 5v2.5M20.5 16.5V19a1.5 1.5 0 0 1-1.5 1.5h-2.5M7.5 20.5H5A1.5 1.5 0 0 1 3.5 19v-2.5"/><path d="M12 7.5v5.5M12 16.3v.01" /></svg></span>
+        <h3>Checked before delivery</h3>
+        <p>An engineer reviews every stretch. The file is opened in esmini, and on request in CARLA, CarMaker or the tool you use.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="how-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title">From a point on the map to a checked .xodr.</h2>
+    </div>
+    <ol class="pipeline pipeline--3">
+      <li class="pipeline-step">
+        <span class="pipeline-marker"><svg class="icon icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <div class="pipeline-body">
+          <span class="pipeline-num" aria-hidden="true">01</span>
+          <h3>You send a location</h3>
+          <p>Coordinates or a map link, how much road you need and what the model is for.</p>
+        </div>
+      </li>
+      <li class="pipeline-step">
+        <span class="pipeline-marker"><svg class="icon icon-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4.8"/><circle cx="12" cy="3.6" r="1.1"/><path d="M9 12.8v1.2M15 12.8v1.2M9.5 17h5"/></svg></span>
+        <div class="pipeline-body">
+          <span class="pipeline-num" aria-hidden="true">02</span>
+          <h3>The AI maps, an engineer checks</h3>
+          <p>The AI reads the image: where the road runs, which lanes there are, where they open and close. ODRMaker's tools measure the lines and widths. Our engineer reviews each stretch and builds the junctions.</p>
+        </div>
+      </li>
+      <li class="pipeline-step">
+        <span class="pipeline-marker"><svg class="icon icon-exchange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h14.5M15 4.5 18.5 8 15 11.5"/><path d="M20 16H5.5M9 12.5 5.5 16 9 19.5"/></svg></span>
+        <div class="pipeline-body">
+          <span class="pipeline-num" aria-hidden="true">03</span>
+          <h3>You get the file</h3>
+          <p>The .xodr, a preview, and a short note on accuracy and on the places worth a look. A free sample takes up to 48 hours.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--soft" aria-labelledby="where-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Where</p>
+      <h2 id="where-title">Wherever open aerial imagery allows it.</h2>
+      <p>We trace only imagery whose licence allows commercial derived works. The layers we work with today, with their ground resolution:</p>
+    </div>
+    <ul class="coverage">
+      <li><strong>Germany</strong><span>North Rhine-Westphalia 10 cm, Bavaria 20 cm</span></li>
+      <li><strong>Netherlands</strong><span>8 cm</span></li>
+      <li><strong>Switzerland</strong><span>10 cm</span></li>
+      <li><strong>Belgium</strong><span>Flanders 15 cm, Wallonia 25 cm</span></li>
+      <li><strong>Czechia</strong><span>20 cm</span></li>
+      <li><strong>France</strong><span>20 cm</span></li>
+      <li><strong>Italy</strong><span>Tuscany 20 cm, South Tyrol 20 cm</span></li>
+      <li><strong>Spain</strong><span>25 cm</span></li>
+      <li><strong>Austria</strong><span>30 cm</span></li>
+    </ul>
+    <p class="note"><svg class="icon icon-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15.5-5-5L5 21"/></svg><span>Somewhere else? We can work from your own drone or aerial imagery after a quick check. Before we start, we check the imagery date and quality at your location.</span></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="status-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Early access</p>
+      <h2 id="status-title">What the AI does today, and what it does not.</h2>
+      <p>AI mapping works well on ordinary roads. In complex places, such as unusual markings, wide medians or deep shadow, it still makes mistakes. That is why an engineer checks every file, and why each delivery lists the places worth a look.</p>
+    </div>
+    <ul class="grid grid--2 card-list">
+      <li class="card">
+        <h3>Mapped by the AI</h3>
+        <p>Roads between junctions: the reference line, every lane with its type and width, lane sections and road markings, also on stretches under bridges.</p>
+      </li>
+      <li class="card">
+        <h3>Built by our engineer, for now</h3>
+        <p>Junctions, in the same editor and included in the price. AI mapping of junctions is the next step. Pedestrian crossings and stop lines on request.</p>
+      </li>
+      <li class="card">
+        <h3>Accuracy class: simulation</h3>
+        <p>0.1–0.4 m. Lane boundaries follow the painted lines in the image to within a few centimetres, and the absolute position is as good as the orthophoto. Good for scenarios, ADAS functions and traffic simulation; not for vehicle localisation.</p>
+      </li>
+      <li class="card">
+        <h3>Not in the model yet</h3>
+        <p>Elevation (the model is flat), traffic signs and signals, speed limits.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--soft" aria-labelledby="prices-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Prices</p>
+      <h2 id="prices-title">Start with a free sample.</h2>
+      <p>Fixed prices, quoted once we have seen the location. Prices exclude VAT.</p>
+    </div>
+    <ul class="grid grid--4 card-list">
+      <li class="card price-card price-card--accent">
+        <h3>Sample</h3>
+        <p class="price">Free</p>
+        <p>Up to 500 m of road with all its lanes at your location, where open imagery exists. Delivered within 48 hours. We make up to five samples a week.</p>
+      </li>
+      <li class="card price-card">
+        <h3>Road corridor</h3>
+        <p class="price"><span>from</span> €150 <span>per km</span></p>
+        <p>All lanes, lane sections and markings, checked by an engineer.</p>
+      </li>
+      <li class="card price-card">
+        <h3>Junction</h3>
+        <p class="price"><span>from</span> €250</p>
+        <p>Connecting roads and lane links, built and checked by our engineer. Complex junctions are quoted individually.</p>
+      </li>
+      <li class="card price-card">
+        <h3>Pilot</h3>
+        <p class="price"><span>from</span> €1,500</p>
+        <p>A test route or the roads of a proving ground: 3–10 km and up to five junctions, checked in your simulator, with an accuracy report.</p>
+      </li>
+    </ul>
+    <div class="callout">
+      <p>Want to run the AI mapping yourself? We are opening it to a few design partners who work with Claude Code.</p>
+      <div class="actions">
+        <a class="btn btn--outline" href="#request" data-pick="Run it myself">Ask about early access</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-title">Questions engineers ask.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>How accurate is it, and how did you measure?</summary>
+        <div class="faq-body">
+          <p>On our test roads, lane boundaries in the finished model lie a median of 2.5 cm from the painted lines they were traced on, and 90% of them within 9.4 cm. That shows how closely the model follows the image. The absolute position is as good as the orthophoto layer, which is why we call it a simulation map and not a localisation map.</p>
+          <p>Each delivery comes with a note on how it was checked. If you already have a map of the place, we will gladly compare the sample with it.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Which imagery do you use, and can we use the file commercially?</summary>
+        <div class="faq-body">
+          <p>Public orthophotos from national and regional mapping agencies, under licences that allow commercial derived works, such as CC&nbsp;BY&nbsp;4.0 or dl-de/zero-2.0. The layer, its licence and its capture date are written into the file header. The file is yours to use in your projects; where a licence asks for attribution, credit the imagery source named in the file.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Which simulators does the file work with?</summary>
+        <div class="faq-body">
+          <p>It is standard ASAM OpenDRIVE 1.8. We check every file in esmini; for a pilot we also check it in your simulator, such as CARLA, CarMaker or VTD. You can edit it further in ODRMaker or in any other OpenDRIVE tool.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What do we have to send you, and what leaves our company?</summary>
+        <div class="faq-body">
+          <p>Only the location and what the model is for. We work from public imagery, so none of your data is involved. The AI model (Claude, by Anthropic) sees crops of the public image and our measurements, nothing from you.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Do you sign an NDA?</summary>
+        <div class="faq-body">
+          <p>Yes. We can sign your NDA before you tell us about the project, or send ours.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What if the imagery is out of date?</summary>
+        <div class="faq-body">
+          <p>Every layer has a capture date, and we write it into the file. If the road has changed since, tell us: we can use another year's flight where one exists, or your own drone or aerial imagery.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Can you add elevation?</summary>
+        <div class="faq-body">
+          <p>Not yet: the model is flat. If you need elevation, tell us what for; it is on our list.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How is this related to ODRMaker?</summary>
+        <div class="faq-body">
+          <p><a href="https://odrmaker.com/" rel="noopener">ODRMaker</a> is our browser-based OpenDRIVE editor. The AI mapping runs in ODRMaker together with Claude Code. Today we run it for you; a few design partners will run it themselves.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft" id="request" aria-labelledby="request-title">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Request</p>
+      <h2 id="request-title">Tell us where.</h2>
+      <p>Send us a location for a free sample or a live demo. We usually reply within two business days.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="form-card">
+        <form class="contact-form" action="https://formspree.io/f/xnjbwbow" method="POST" data-enhance>
+          <input type="hidden" name="_subject" value="adss.ai — AI mapping request">
+          <input type="hidden" name="source" value="ai-mapping">
+          <div class="form-grid">
+            <div class="field">
+              <label for="m-name">Name</label>
+              <input id="m-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="m-company">Company</label>
+              <input id="m-company" name="company" type="text" autocomplete="organization" maxlength="150" required>
+            </div>
+            <div class="field field--full">
+              <label for="m-email">Work email</label>
+              <input id="m-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required>
+            </div>
+            <div class="field field--full">
+              <label for="m-request">I would like</label>
+              <select id="m-request" name="request">
+                <option value="Free sample" selected>A free sample of my location</option>
+                <option value="Live demo">A 20-minute live demo</option>
+                <option value="Pilot or quote">A pilot or a quote</option>
+                <option value="Run it myself">To run the AI mapping myself (early access)</option>
+                <option value="Other">Something else</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="m-location">Location: coordinates or a map link</label>
+              <input id="m-location" name="location" type="text" maxlength="500" spellcheck="false" placeholder="e.g. 50.0875, 14.4213" required>
+            </div>
+            <div class="field">
+              <label for="m-simulator">Simulator <span class="optional">(optional)</span></label>
+              <input id="m-simulator" name="simulator" type="text" maxlength="100" placeholder="e.g. CARLA, CarMaker">
+            </div>
+            <div class="field">
+              <label for="m-extent">How much road <span class="optional">(optional)</span></label>
+              <input id="m-extent" name="extent" type="text" maxlength="150" placeholder="e.g. 3 km, 2 junctions">
+            </div>
+            <div class="field field--full">
+              <label for="m-deadline">When do you need it? <span class="optional">(optional)</span></label>
+              <input id="m-deadline" name="deadline" type="text" maxlength="100">
+            </div>
+            <div class="field field--full">
+              <label for="m-message">Anything else <span class="optional">(optional)</span></label>
+              <textarea id="m-message" name="message" rows="4" maxlength="3000" placeholder="What the model is for, the OpenDRIVE version, anything we should know."></textarea>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="m-gotcha">Leave this field empty</label>
+              <input id="m-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">Send request</button>
+            <p class="form-note">We use your details only to answer your request. See our <a href="/privacy/">Privacy Policy</a>.</p>
+          </div>
+          <div class="form-status" aria-live="polite"></div>
+        </form>
+      </div>
+      <aside class="next-steps" aria-labelledby="next-title">
+        <h3 id="next-title">What happens next</h3>
+        <ol class="next-list">
+          <li>We reply within two business days and confirm the location and the imagery.</li>
+          <li>Your sample arrives within 48 hours: the .xodr, a preview and a note on accuracy.</li>
+          <li>If it fits, we agree on scope, price and acceptance on one page.</li>
+        </ol>
+        <p>Prefer email? Write to <a href="mailto:info@adss.ai">info@adss.ai</a>.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo" href="/"><img src="/assets/img/logo-white.svg?v=5c4a0062b1" width="105" height="32" alt="ADSS home"></a>
+        <p>Real-world traffic scenarios for ADAS &amp; AD validation.</p>
+        <a class="footer-social" href="https://www.linkedin.com/company/ad-sim-solutions" rel="noopener"><svg class="icon icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5v6M8 7.5v.01M12 16.5v-6M12 13c0-1.7 1-2.7 2.4-2.7s2.1 1 2.1 2.7v3.5"/></svg><span>LinkedIn</span></a>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div class="footer-col">
+          <h2 class="footer-heading">Products</h2>
+          <ul>
+            <li><a href="/technology/">Scenario extraction</a></li>
+            <li><a href="/odrmaker/">ODRMaker</a></li>
+            <li><a href="/ai-mapping/">AI mapping</a></li>
+            <li><a href="/traffic-intelligence/">Traffic Intelligence</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">Company</h2>
+          <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/news/">News</a></li>
+            <li><a href="/contact/">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">Legal</h2>
+          <ul>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+            <li><a href="/terms/">Terms of Use</a></li>
+            <li><a href="/legal-notice/">Legal Notice</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ADSS Inc. <span aria-hidden="true">·</span> Belgrade, Serbia <span aria-hidden="true">·</span> <a href="mailto:info@adss.ai">info@adss.ai</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

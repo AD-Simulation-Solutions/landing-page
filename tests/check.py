@@ -41,6 +41,7 @@ PAGES = [
     ("home", "/"),
     ("technology", "/technology/"),
     ("odrmaker", "/odrmaker/"),
+    ("ai-mapping", "/ai-mapping/"),
     ("traffic-intelligence", "/traffic-intelligence/"),
     ("about", "/about/"),
     ("news", "/news/"),
@@ -50,7 +51,8 @@ PAGES = [
     ("legal-notice", "/legal-notice/"),
     ("404", "/404.html"),
 ]
-NAV_KEY = {"/technology/": "Technology", "/odrmaker/": "ODRMaker", "/traffic-intelligence/": "Traffic Intelligence",
+NAV_KEY = {"/technology/": "Technology", "/odrmaker/": "ODRMaker", "/ai-mapping/": "AI Mapping",
+           "/traffic-intelligence/": "Traffic Intelligence",
            "/about/": "About", "/news/": "News"}
 WIDTHS = [320, 360, 390, 768, 1024, 1280, 1440]
 LEGAL = {"/privacy/", "/terms/", "/legal-notice/"}
@@ -574,7 +576,7 @@ def browser_checks(host: str) -> dict:
                     gotcha: [e('_gotcha').tabIndex, e('_gotcha').autocomplete, e('_gotcha').getAttribute('aria-hidden'), e('_gotcha').closest('.hp') !== null, e('_gotcha').hasAttribute('style')],
                     subject: [e('_subject').type, e('_subject').value]}; })()""")
         expect = {"name": ["name", 100, True], "company": ["organization", 150, True], "email": ["email", "email", True],
-                  "interest": [False, ["Please choose", "Scenario extraction", "ODRMaker", "Traffic Intelligence", "Pilot project", "Other"]],
+                  "interest": [False, ["Please choose", "Scenario extraction", "ODRMaker", "AI mapping", "Traffic Intelligence", "Pilot project", "Other"]],
                   "message": [20, 3000, True], "gotcha": [-1, "off", "true", True, False], "subject": ["hidden", "adss.ai enquiry"]}
         R.add("form", "field attributes match the brief", attrs == expect, json.dumps(attrs))
         hp_box = page.locator("#f-gotcha").bounding_box()
@@ -637,6 +639,59 @@ def browser_checks(host: str) -> dict:
         R.add("form", "error message links to info@adss.ai",
               page.locator('.form-status a[href="mailto:info@adss.ai"]').count() == 1)
         page.screenshot(path=str(SHOTS / "contact-form-error-390.png"), full_page=False)
+        ctx.close()
+
+        # ---- AI mapping request form ---------------------------------------
+        print("\n== AI mapping form ==")
+        ctx = browser.new_context(viewport={"width": 390, "height": 844})
+        page = ctx.new_page()
+        posted = []
+        pending = []
+        page.route("https://formspree.io/**", lambda route: pending.append(route))
+        page.on("request", lambda req: posted.append(req) if "formspree.io" in req.url else None)
+        page.goto(base + "/ai-mapping/?utm_source=linkedin&utm_medium=dm&utm_campaign=w1-s2&utm_term=x", wait_until="networkidle")
+        R.add("ai-form", "no request to Formspree on page load", not posted)
+        form = page.locator("form.contact-form")
+        R.add("ai-form", "plain POST fallback to the same Formspree form",
+              form.get_attribute("action") == "https://formspree.io/f/xnjbwbow" and form.get_attribute("method").upper() == "POST")
+        R.add("ai-form", "source field carries page id + utm tags (utm_term ignored)",
+              page.input_value("input[name=source]") == "ai-mapping | source=linkedin medium=dm campaign=w1-s2",
+              page.input_value("input[name=source]"))
+        R.add("ai-form", "request choice defaults to the free sample", page.input_value("#m-request") == "Free sample")
+        page.locator('a[data-pick="Live demo"]').first.click()
+        page.wait_for_timeout(300)
+        R.add("ai-form", "demo button presets the request choice", page.input_value("#m-request") == "Live demo")
+        R.add("ai-form", "message is optional, location is required",
+              page.evaluate("[document.getElementById('m-message').required, document.getElementById('m-location').required]") == [False, True])
+
+        page.locator("button[type=submit]").click()
+        page.wait_for_timeout(150)
+        errs = page.locator(".field-error").all_inner_texts()
+        R.add("ai-form", "empty submit: 4 messages (name, company, email, location)",
+              len(errs) == 4 and "coordinates" in errs[3], str(errs))
+        R.add("ai-form", "focus moves to first invalid field", page.evaluate("document.activeElement.id") == "m-name")
+        R.add("ai-form", "nothing sent while invalid", not posted and not pending)
+
+        page.fill("#m-name", "Test Person")
+        page.fill("#m-company", "Test GmbH")
+        page.fill("#m-email", "test.person@example.com")
+        page.fill("#m-location", "50.0875, 14.4213")
+        page.fill("#m-message", "Short")
+        page.locator("button[type=submit]").click()
+        page.wait_for_timeout(200)
+        R.add("ai-form", "valid without a long message (no minimum length)", page.locator(".field-error").count() == 0)
+        req = posted[-1] if posted else None
+        body = req.post_data if req else ""
+        R.add("ai-form", "payload has location, request, source + _subject",
+              bool(body) and all(k in body for k in ('name="location"', 'name="request"', 'name="source"', 'name="simulator"', 'name="extent"', 'name="deadline"', "AI mapping request", "campaign=w1-s2", "Live demo")))
+        if pending:
+            pending.pop(0).fulfill(status=200, content_type="application/json", body='{"ok":true}')
+        page.wait_for_timeout(300)
+        R.add("ai-form", "success message shown (mocked 200)", page.locator(".form-status").inner_text().strip() == SUCCESS_TEXT)
+        R.add("ai-form", "source tag kept after reset",
+              page.input_value("input[name=source]").startswith("ai-mapping | source=linkedin"))
+        video = page.evaluate("(() => { const v = document.querySelector('.video video'); return v && [v.preload, v.controls, v.autoplay, v.networkState]; })()")
+        R.add("ai-form", "video: preload none, controls, no autoplay, nothing fetched", bool(video) and video[:3] == ["none", True, False] and video[3] != 2, str(video))
         ctx.close()
 
         # ---- reduced motion ----------------------------------------------------

@@ -1,13 +1,14 @@
 # Check results
 
-Total checks: 326 · failed: 0
+Total checks: 365 · failed: 0
 
 | Group | Checks | Passed |
 |---|---:|---:|
-| static | 173 | 173 |
-| page | 111 | 111 |
+| static | 187 | 187 |
+| page | 122 | 122 |
 | menu | 16 | 16 |
 | form | 21 | 21 |
+| ai-form | 14 | 14 |
 | motion | 2 | 2 |
 | hero | 1 | 1 |
 | 404 | 1 | 1 |
@@ -17,17 +18,18 @@ Total checks: 326 · failed: 0
 
 | Page | Requests | Transferred (local, uncompressed) | Estimated with gzip |
 |---|---:|---:|---:|
-| `/` | 5 | 74.7 KB | 19.1 KB |
-| `/technology/` | 5 | 62.7 KB | 16.6 KB |
-| `/odrmaker/` | 5 | 65.3 KB | 17.3 KB |
-| `/traffic-intelligence/` | 5 | 61.8 KB | 16.6 KB |
-| `/about/` | 5 | 55.3 KB | 14.9 KB |
-| `/news/` | 5 | 52.8 KB | 14.4 KB |
-| `/contact/` | 5 | 56.1 KB | 15.0 KB |
-| `/privacy/` | 5 | 58.6 KB | 16.2 KB |
-| `/terms/` | 5 | 56.1 KB | 15.5 KB |
-| `/legal-notice/` | 5 | 53.3 KB | 14.4 KB |
-| `/404.html` | 5 | 52.1 KB | 14.1 KB |
+| `/` | 5 | 103.3 KB | 27.0 KB |
+| `/technology/` | 5 | 83.4 KB | 22.1 KB |
+| `/odrmaker/` | 5 | 95.1 KB | 25.2 KB |
+| `/ai-mapping/` | 8 | 257.8 KB | 186.9 KB |
+| `/traffic-intelligence/` | 5 | 90.1 KB | 24.3 KB |
+| `/about/` | 5 | 76.0 KB | 20.4 KB |
+| `/news/` | 5 | 73.5 KB | 19.9 KB |
+| `/contact/` | 5 | 76.9 KB | 20.5 KB |
+| `/privacy/` | 5 | 79.7 KB | 21.9 KB |
+| `/terms/` | 5 | 76.8 KB | 21.0 KB |
+| `/legal-notice/` | 5 | 74.0 KB | 19.9 KB |
+| `/404.html` | 5 | 72.8 KB | 19.6 KB |
 
 ## [TBC] placeholders
 

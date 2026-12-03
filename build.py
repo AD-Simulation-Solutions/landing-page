@@ -38,6 +38,7 @@ SITE = "https://adss.ai"
 NAV = [
     ("technology", "Technology", "/technology/"),
     ("odrmaker", "ODRMaker", "/odrmaker/"),
+    ("ai-mapping", "AI Mapping", "/ai-mapping/"),
     ("traffic-intelligence", "Traffic Intelligence", "/traffic-intelligence/"),
     ("about", "About", "/about/"),
     ("news", "News", "/news/"),
