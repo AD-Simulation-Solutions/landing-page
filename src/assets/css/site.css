@@ -1136,6 +1136,137 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 .footer-bottom a { color: #cbd5e1; }
 .footer-bottom a:hover { color: #fff; }
 
+/* ---------- AI mapping page ---------- */
+.page-head-actions { margin-top: 2rem; }
+
+/* Click-to-play video: only the poster loads until the visitor presses play */
+.video { margin: 0; }
+.video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #1e293b;
+  border-radius: var(--radius);
+  background: var(--navy);
+  box-shadow: var(--shadow);
+}
+.video figcaption,
+.shot figcaption { margin-top: .75rem; color: var(--muted); font-size: .9375rem; }
+
+/* Two screenshots side by side */
+.pair { display: grid; gap: 1.25rem; }
+@media (min-width: 768px) {
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.shot { margin: 0; }
+.shot img {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--navy);
+}
+.pair-note { max-width: 65ch; margin: 1.25rem 0 2.5rem; color: var(--muted); font-size: .9375rem; }
+@media (min-width: 1024px) {
+  .pair-note { margin-bottom: 3.5rem; }
+}
+
+/* Three steps instead of six */
+@media (min-width: 1024px) {
+  .pipeline--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pipeline--3 .pipeline-body { max-width: 22rem; }
+}
+
+/* Imagery coverage: country + layers */
+.coverage { display: grid; list-style: none; border-top: 1px solid var(--line); }
+.coverage li {
+  display: grid;
+  gap: .125rem;
+  padding: .875rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.coverage strong { font-weight: 650; }
+.coverage span { color: var(--muted); }
+.coverage + .note { margin-top: 1.5rem; padding-top: 0; border-top: 0; }
+@media (min-width: 640px) {
+  .coverage { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; }
+}
+@media (min-width: 1024px) {
+  .coverage { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Prices */
+@media (min-width: 768px) {
+  .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  .grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.card .price {
+  margin: 0 0 .75rem;
+  color: var(--ink);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.price span { color: var(--muted); font-size: 1rem; font-weight: 500; letter-spacing: 0; }
+.price-card--accent { border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand), var(--shadow-sm); }
+
+/* FAQ: native disclosure, no script */
+.faq { max-width: 56rem; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  padding: 1rem 0;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+";
+  flex: none;
+  width: 1.5rem;
+  color: var(--brand);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+}
+.faq details[open] > summary::after { content: "\2212"; }
+.faq summary:hover { color: var(--blue); }
+.faq-body { max-width: 65ch; padding: 0 0 1.25rem; color: var(--muted); }
+
+/* Next steps beside the request form */
+.next-steps { display: grid; gap: 1.25rem; align-content: start; }
+.next-steps h3 { margin: 0; }
+.next-list { display: grid; gap: 1rem; list-style: none; counter-reset: step; }
+.next-list li { position: relative; padding-left: 2.75rem; counter-increment: step; }
+.next-list li::before {
+  content: counter(step);
+  position: absolute;
+  top: -.125rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border: 1px solid var(--tint-line);
+  border-radius: 50%;
+  background: var(--tint);
+  color: var(--brand);
+  font-size: .875rem;
+  font-weight: 700;
+}
+
 /* ---------- Print ---------- */
 @media print {
   .skip-link, .nav-toggle, .nav-panel, .cta-band, .footer-nav, .footer-social, .toc, .hero-visual, .visual { display: none !important; }

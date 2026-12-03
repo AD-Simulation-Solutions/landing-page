@@ -57,11 +57,11 @@ python3 build.py && python3 tests/check.py
 ```
 
 Chromium must already be available to Playwright (`PLAYWRIGHT_BROWSERS_PATH`).
-The script checks all 11 published pages at 320–1440 px (no horizontal scroll),
+The script checks all 12 published pages at 320–1440 px (no horizontal scroll),
 network requests (local only), cookies and storage, console errors and CSP
 violations (the production CSP is read from `dist/.htaccess` and enforced),
 the mobile menu, every internal link and `#fragment`, the contact form with a
-mocked Formspree response, contrast, target sizes, layout shift, reduced
+mocked Formspree response (also the AI mapping request form), contrast, target sizes, layout shift, reduced
 motion, meta tags, sitemap and drafts. It saves screenshots to
 `tests/screenshots/`, a summary to `tests/results.md` and details to
 `tests/results.json`. Exit code 0 means everything passed.
@@ -142,12 +142,24 @@ is terminated in front of Apache), replace the two HTTPS `RewriteCond` lines in
 `src/htaccess` with `RewriteCond %{SERVER_PORT} ^80$`, rebuild and upload
 `.htaccess` again.
 
-## Adding video later
+## Form attribution (utm tags)
 
-Release 1 has no video. Rules for later: host files yourself under
-`/assets/video/` (the CSP only allows same-origin media), never autoplay with
-sound, and keep every script in `assets/js/site.js` (no inline JavaScript under
-the CSP).
+A form with a hidden `source` field (the AI mapping request form) appends the
+`utm_source`, `utm_medium`, `utm_campaign` and `utm_content` tags of the page
+address to it, so the Formspree e-mail says which post or message brought the
+enquiry: `ai-mapping | source=linkedin medium=dm campaign=w1-s2`. Nothing is
+stored in the browser; the Privacy Policy (section 6) says so. Links with
+`data-pick="…"` preset the form's `request` choice.
+
+## Video
+
+`/ai-mapping/` plays `src/assets/video/ai-mapping.mp4` (the LinkedIn cut v7 from
+`Demo-Movie/out/v7.mp4`, re-encoded for the web: H.264, CRF 30, `+faststart`, no
+audio, ≈ 13 MB) with `preload="none"`, so only the poster
+`src/assets/img/ai-mapping-poster.jpg` loads with the page. Rules: host files
+yourself under `/assets/video/` (the CSP only allows same-origin media), never
+autoplay with sound, and keep every script in `assets/js/site.js` (no inline
+JavaScript under the CSP).
 
 ### Click-to-play video (any page)
 

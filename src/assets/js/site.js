@@ -2,7 +2,11 @@
  * ADSS — site.js
  * Small progressive enhancements. No dependencies, no storage, no cookies.
  *   1. Mobile navigation panel (below 1024 px)
- *   2. Contact form: inline validation + fetch() submission to Formspree
+ *   2. Contact forms: inline validation + fetch() submission to Formspree.
+ *      Links with data-pick="…" preset the form's "request" choice; utm_*
+ *      tags of the page address are appended to a hidden "source" field,
+ *      so an enquiry says which post or message brought it (sent only with
+ *      the form, never stored).
  */
 (function () {
   'use strict';
@@ -97,7 +101,27 @@
    * 2. Contact form
    * ------------------------------------------------------------------ */
   var form = document.querySelector('form[data-enhance]');
-  if (!form || !window.fetch || !window.FormData) return;
+  if (!form) return;
+
+  var choice = form.elements.request;
+  if (choice) {
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest && event.target.closest('a[data-pick]');
+      if (link) choice.value = link.getAttribute('data-pick');
+    });
+  }
+
+  var source = form.elements.source;
+  if (source && window.URLSearchParams) {
+    var query = new URLSearchParams(window.location.search);
+    var tags = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].map(function (key) {
+      var value = (query.get(key) || '').replace(/[^\w.\-]/g, '').slice(0, 40);
+      return value ? key.slice(4) + '=' + value : '';
+    }).filter(Boolean);
+    if (tags.length) source.value = source.defaultValue + ' | ' + tags.join(' ');
+  }
+
+  if (!window.fetch || !window.FormData) return;
 
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   var MESSAGES = {
@@ -107,6 +131,7 @@
       required: 'Please enter your work email.',
       invalid: 'Please enter a valid email address, for example name@company.com.'
     },
+    location: { required: 'Please give coordinates or a link to the place on a map.' },
     message: {
       required: 'Please tell us what you would like to test or discuss.',
       short: 'Please write at least 20 characters.'
@@ -115,9 +140,10 @@
   var SUCCESS = "Thank you — we'll reply within two business days.";
   var FAILURE = 'Something went wrong. Please email us at ';
 
-  var fields = ['name', 'company', 'email', 'message'].map(function (n) {
+  // Checked fields, in page order; a form leaves out the ones it does not have.
+  var fields = ['name', 'company', 'email', 'location', 'message'].map(function (n) {
     return form.elements[n];
-  });
+  }).filter(Boolean);
   var status = form.querySelector('.form-status');
   var submit = form.querySelector('button[type="submit"]');
   var submitLabel = submit.textContent;
@@ -128,9 +154,9 @@
   function errorFor(field) {
     var value = field.value.trim();
     var msg = MESSAGES[field.name];
-    if (!value) return msg.required;
+    if (!value) return field.required ? msg.required : '';
     if (field.name === 'email' && !EMAIL_RE.test(value)) return msg.invalid;
-    if (field.name === 'message' && value.length < 20) return msg.short;
+    if (field.minLength > 0 && value.length < field.minLength) return msg.short;
     return '';
   }
 
