@@ -37,6 +37,8 @@ DIST = ROOT / "dist"
 SHOTS = ROOT / "tests" / "screenshots"
 SITE = "https://adss.ai"
 
+ARTICLE_URL = "/news/ai-junction-mapping/"  # the AI junction mapping article, announced on /news/
+
 PAGES = [
     ("home", "/"),
     ("technology", "/technology/"),
@@ -45,6 +47,7 @@ PAGES = [
     ("traffic-intelligence", "/traffic-intelligence/"),
     ("about", "/about/"),
     ("news", "/news/"),
+    ("ai-junction-mapping", ARTICLE_URL),
     ("contact", "/contact/"),
     ("privacy", "/privacy/"),
     ("terms", "/terms/"),
@@ -53,7 +56,7 @@ PAGES = [
 ]
 NAV_KEY = {"/technology/": "Technology", "/odrmaker/": "ODRMaker", "/ai-mapping/": "AI Mapping",
            "/traffic-intelligence/": "Traffic Intelligence",
-           "/about/": "About", "/news/": "News"}
+           "/about/": "About", "/news/": "News &amp; Papers"}
 WIDTHS = [320, 360, 390, 768, 1024, 1280, 1440]
 LEGAL = {"/privacy/", "/terms/", "/legal-notice/"}
 HYPE = ["revolutionary", "cutting-edge", "cutting edge", "game-changing", "game changer", "world-class",
@@ -231,6 +234,17 @@ def static_checks() -> dict:
         if url in NAV_KEY:
             ok = re.search(fr'<a href="{re.escape(url)}" aria-current="page">{re.escape(NAV_KEY[url])}</a>', html)
             R.add(g, "aria-current on nav item", bool(ok))
+        if url == ARTICLE_URL:
+            ok = re.search(r'<a href="/news/" aria-current="page">News &amp; Papers</a>', html)
+            R.add(g, "article: News & Papers is the current nav item", bool(ok))
+            R.add(g, "article: no form, no Formspree", "<form" not in html and "formspree" not in html)
+            R.add(g, "article: <article> with a publication date",
+                  '<article class="article"' in html and bool(re.search(r'class="article-meta">.*?<time datetime="\d{4}-\d{2}-\d{2}">', html, re.S)))
+            R.add(g, "article: links back to /news/", any(v.strip() == "/news/" for t, _, v in c.links if t == "a"))
+        if url == "/news/":
+            banner = re.search(r'<article class="feature-banner".*?</article>', html, re.S)
+            R.add(g, "news: banner links to the article",
+                  bool(banner) and f'href="{ARTICLE_URL}"' in banner.group(0) and "<h2" in banner.group(0))
         # hype words
         text = " ".join(c.text_parts).lower()
         hits = [w for w in HYPE if w in text]
@@ -379,7 +393,7 @@ CONTRAST_JS = """
 
 TARGETS_JS = """
 () => {
-  const sel = '.nav-toggle, .btn, .brand, .link-arrow, .footer-social, .field input:not([type=hidden]):not(#f-gotcha), .field select, .field textarea';
+  const sel = '.nav-toggle, .btn, .brand, .link-arrow, .link-back, .footer-social, .field input:not([type=hidden]):not(#f-gotcha), .field select, .field textarea';
   return Array.from(document.querySelectorAll(sel)).filter(el => {
     const cs = getComputedStyle(el); const r = el.getBoundingClientRect();
     return cs.visibility === 'visible' && cs.display !== 'none' && r.width > 0 && !el.closest('.nav-panel:not(.is-open)') ;
