@@ -41,7 +41,7 @@ NAV = [
     ("ai-mapping", "AI Mapping", "/ai-mapping/"),
     ("traffic-intelligence", "Traffic Intelligence", "/traffic-intelligence/"),
     ("about", "About", "/about/"),
-    ("news", "News", "/news/"),
+    ("news", "News &amp; Papers", "/news/"),
 ]
 
 OG_IMAGE = f"{SITE}/assets/img/og-default.png"

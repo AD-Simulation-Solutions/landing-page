@@ -1,17 +1,26 @@
 ---
-title: News | ADSS
-description: News from ADSS.
+title: News & Papers | ADSS
+description: News, articles and papers from ADSS.
 url: /news/
 nav: news
 ---
 <section class="page-head page-head--compact" aria-labelledby="page-title">
   <div class="container">
-    <h1 id="page-title">News</h1>
+    <h1 id="page-title">News &amp; Papers</h1>
   </div>
 </section>
 
 <div class="section section--tight">
   <div class="container">
+    <article class="feature-banner" aria-labelledby="aj-banner-title">
+      <img class="feature-banner-img" src="{{ asset "/assets/img/aj-tilburg-editor-core-700.jpg" }}" srcset="{{ asset "/assets/img/aj-tilburg-editor-core-700.jpg" }} 800w, {{ asset "/assets/img/aj-tilburg-editor-core.jpg" }} 1200w" sizes="(min-width: 1024px) 22rem, (min-width: 768px) 40vw, 90vw" width="800" height="640" alt="">
+      <div class="feature-banner-body">
+        <p class="feature-banner-meta"><span class="feature-banner-kind">Article</span> <time datetime="2026-12-04">4 December 2026</time></p>
+        <h2 class="feature-banner-title" id="aj-banner-title"><a class="feature-banner-link" href="/news/ai-junction-mapping/">AI-assisted junction mapping in ODRMaker</a></h2>
+        <p>How Claude and ODRMaker turn an aerial photo of a junction into an OpenDRIVE model, shown step by step on a real junction in Tilburg: what the agent decides, what the tools measure and how the result is checked.</p>
+        <p class="feature-banner-more" aria-hidden="true">Read the article {% icon "arrow" %}</p>
+      </div>
+    </article>
     {% news %}
   </div>
 </div>

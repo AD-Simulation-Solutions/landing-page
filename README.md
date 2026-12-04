@@ -57,7 +57,7 @@ python3 build.py && python3 tests/check.py
 ```
 
 Chromium must already be available to Playwright (`PLAYWRIGHT_BROWSERS_PATH`).
-The script checks all 12 published pages at 320–1440 px (no horizontal scroll),
+The script checks all 13 published pages at 320–1440 px (no horizontal scroll),
 network requests (local only), cookies and storage, console errors and CSP
 violations (the production CSP is read from `dist/.htaccess` and enforced),
 the mobile menu, every internal link and `#fragment`, the contact form with a
@@ -75,7 +75,13 @@ motion, meta tags, sitemap and drafts. It saves screenshots to
   `{% svg "hero" %}`, `{% icon "arrow" %}`, `{{ asset "/assets/img/logo.svg" }}`.
 - **News**: add a file to `src/content/news/` like the existing one
   (`type: news`, `date: YYYY-MM-DD`, `date_label`, `slug`, `title`, then the
-  text). The list on `/news/` is sorted newest first.
+  text). The list on `/news/` (menu item "News & Papers") is sorted newest first.
+- **Articles**: a full article is a page under `/news/<slug>/` with `nav: news`,
+  `og_type: article` and `body_class: page-article`, like
+  `src/pages/ai-junction-mapping.html`. It is announced on `/news/` by the
+  clickable banner (`feature-banner`) above the news list in `src/pages/news.html`.
+  The article page has no form; before publishing, check that its text keeps the
+  internals of the tools out (how they work, thresholds, test-set sizes).
 - **Placeholders**: as of 28 September 2026 there are none. If a value is
   still open in the future, wrap it in `<mark class="tbc">…</mark>` (it is shown
   highlighted); `tests/check.py` fails while any such mark is left in `dist/`.
